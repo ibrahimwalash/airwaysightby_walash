@@ -1,0 +1,3957 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AirwaySight" />
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGY3NjZlIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZDk0ODgiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIgLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTY0IDI2djMyIiAvPgogICAgPHBhdGggZD0iTTY0IDU4YzAgMTItOSAxNi0yMiAyMCIgLz4KICAgIDxwYXRoIGQ9Ik02NCA1OGMwIDEyIDkgMTYgMjIgMjAiIC8+CiAgICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjI0IiByPSI1IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiIC8+CiAgICA8cGF0aCBkPSJNMzQgOThoNjAiIC8+CiAgICA8cGF0aCBkPSJNNDIgNzh2MjBNODYgNzh2MjAiIC8+CiAgPC9nPgo8L3N2Zz4K" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGY3NjZlIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZDk0ODgiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIgLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTY0IDI2djMyIiAvPgogICAgPHBhdGggZD0iTTY0IDU4YzAgMTItOSAxNi0yMiAyMCIgLz4KICAgIDxwYXRoIGQ9Ik02NCA1OGMwIDEyIDkgMTYgMjIgMjAiIC8+CiAgICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjI0IiByPSI1IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiIC8+CiAgICA8cGF0aCBkPSJNMzQgOThoNjAiIC8+CiAgICA8cGF0aCBkPSJNNDIgNzh2MjBNODYgNzh2MjAiIC8+CiAgPC9nPgo8L3N2Zz4K" />
+  <title>AirwaySight by Ibrahim Walash — Difficult Airway Intubation Predictor</title>
+  <style>
+/* ==========================================================================
+   AirwaySight by Ibrahim Walash — Clinical Pre-Operative Design System
+   Zero external dependencies • Light & Dark themes • Print-ready PDF sheet
+   ========================================================================== */
+
+:root {
+  --bg: #f3f6f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --border: #dfe6ee;
+  --border-strong: #c8d3df;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #0f766e;
+  --accent-hover: #0d625b;
+  --accent-soft: #e6f4f2;
+  --accent-border: #99d5cf;
+
+  --low: #059669;
+  --low-bg: #ecfdf5;
+  --mod: #d97706;
+  --mod-bg: #fffbeb;
+  --high: #ea580c;
+  --high-bg: #fff7ed;
+  --crit: #dc2626;
+  --crit-bg: #fef2f2;
+
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+  --warn-text: #92400e;
+
+  --gauge-bg: #e2e8f0;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+}
+
+html[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #131c2e;
+  --surface-alt: #0f172a;
+  --surface-hover: #1b273d;
+  --border: #243249;
+  --border-strong: #334562;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent: #14b8a6;
+  --accent-hover: #0d9488;
+  --accent-soft: rgba(20, 184, 166, 0.14);
+  --accent-border: rgba(20, 184, 166, 0.35);
+
+  --low: #34d399;
+  --low-bg: rgba(16, 185, 129, 0.14);
+  --mod: #fbbf24;
+  --mod-bg: rgba(245, 158, 11, 0.14);
+  --high: #fb923c;
+  --high-bg: rgba(249, 115, 22, 0.16);
+  --crit: #f87171;
+  --crit-bg: rgba(220, 38, 38, 0.16);
+
+  --warn-bg: rgba(245, 158, 11, 0.12);
+  --warn-border: rgba(245, 158, 11, 0.32);
+  --warn-text: #fde68a;
+
+  --gauge-bg: #243249;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+}
+
+.hidden { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Header */
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
+}
+
+.brand h1 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.header-select {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .icon-sun { display: none; }
+html[data-theme="dark"] .icon-moon { display: none; }
+
+/* Disclaimer Banner */
+.disclaimer-bar {
+  background: var(--warn-bg);
+  border-bottom: 1px solid var(--warn-border);
+  color: var(--warn-text);
+}
+
+.disclaimer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.disclaimer-inner svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Main Workspace Layout */
+.workspace {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.82fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.input-column form,
+.results-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header.compact {
+  margin-bottom: 12px;
+}
+
+.card-header h2 {
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card-header h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.card-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Unit Toggle */
+.unit-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-alt);
+  flex-shrink: 0;
+}
+
+.unit-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.unit-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Form Elements */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.req { color: var(--crit); }
+.opt { font-weight: 400; color: var(--text-muted); font-size: 11.5px; }
+
+.help-tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--surface-hover);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: help;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--surface);
+}
+
+.input-unit {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-unit input {
+  padding-right: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit-suffix {
+  position: absolute;
+  right: 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.dual-input {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Derived BMI & TMD Strip */
+.derived-strip {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.derived-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.derived-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  width: 100%;
+}
+
+.derived-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.derived-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.derived-tag.neutral { background: var(--surface-hover); color: var(--text-muted); }
+.derived-tag.low { background: var(--low-bg); color: var(--low); }
+.derived-tag.mod { background: var(--mod-bg); color: var(--mod); }
+.derived-tag.high { background: var(--high-bg); color: var(--high); }
+.derived-tag.crit { background: var(--crit-bg); color: var(--crit); }
+
+/* Upload Grid */
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.upload-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.slot-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.slot-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.slot-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-hover);
+  color: var(--text-muted);
+}
+
+.slot-badge.ok { background: var(--low-bg); color: var(--low); }
+.slot-badge.warn { background: var(--mod-bg); color: var(--mod); }
+.slot-badge.measured { background: var(--accent-soft); color: var(--accent); }
+
+.dropzone {
+  position: relative;
+  height: 148px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dropzone:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.drop-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 12px;
+  color: var(--text-muted);
+}
+
+.drop-cta {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.drop-hint {
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.preview-wrap {
+  width: 100%;
+  height: 100%;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slot-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  min-height: 16px;
+  line-height: 1.35;
+}
+
+.slot-meta .meta-angle {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.slot-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.slot-quick-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cam-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.install-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+.imaging-note {
+  margin-top: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+}
+
+.imaging-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+/* Collapsible Cards */
+.collapsible-card {
+  padding: 0;
+}
+
+.collapsible-summary {
+  list-style: none;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.collapsible-summary::-webkit-details-marker { display: none; }
+
+.collapsible-summary h2 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.collapsible-summary h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.chevron {
+  font-size: 15px;
+  color: var(--text-muted);
+  transition: transform 0.18s;
+}
+
+.collapsible-card[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.collapsible-body {
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.08s;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-lg {
+  padding: 12px 22px;
+  font-size: 14.5px;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 12.5px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
+}
+
+.btn-xs {
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary-soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.btn-primary-soft:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-hover);
+}
+
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--crit);
+  border-color: transparent;
+}
+
+.btn-danger-ghost:hover {
+  background: var(--crit-bg);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-error {
+  color: var(--crit);
+  background: var(--crit-bg);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Output Column */
+.output-column {
+  position: sticky;
+  top: 76px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-icon {
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+.empty-state h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.empty-state p {
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 360px;
+}
+
+.empty-quick-links {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.quick-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Hero Result Card */
+.result-hero {
+  border-top: 4px solid var(--accent);
+}
+
+.result-hero.tier-low { border-top-color: var(--low); }
+.result-hero.tier-moderate { border-top-color: var(--mod); }
+.result-hero.tier-high { border-top-color: var(--high); }
+.result-hero.tier-very-high { border-top-color: var(--crit); }
+
+.print-header-only {
+  display: none;
+}
+
+.result-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.risk-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 2px;
+}
+
+.tier-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tier-pill.tier-low { background: var(--low-bg); color: var(--low); }
+.tier-pill.tier-moderate { background: var(--mod-bg); color: var(--mod); }
+.tier-pill.tier-high { background: var(--high-bg); color: var(--high); }
+.tier-pill.tier-very-high { background: var(--crit-bg); color: var(--crit); }
+
+/* SVG Gauge */
+.gauge-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 4px;
+}
+
+.gauge-svg {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+}
+
+#gaugeArc {
+  transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#gaugeNeedle {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gauge-score-text {
+  font-size: 32px;
+  font-weight: 800;
+  fill: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge-sub-text {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--text-muted);
+}
+
+.gauge-scale-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--text-muted);
+}
+
+.risk-summary {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.metrics-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.mini-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.mini-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.mini-value {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-footnote {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Factor Contribution Bars */
+.factor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.factor-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.factor-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.factor-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.factor-val {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.factor-pts {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.factor-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--gauge-bg);
+  overflow: hidden;
+}
+
+.factor-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.factor-fill.low { background: var(--low); }
+.factor-fill.mod { background: var(--mod); }
+.factor-fill.high { background: var(--high); }
+.factor-fill.crit { background: var(--crit); }
+
+.factor-note {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Imaging Summary */
+.imaging-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.img-row {
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.img-row-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.img-row-title {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.img-row-detail {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.ml-honesty-box {
+  margin-top: 12px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Recommendations */
+.rec-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rec-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.rec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+  background: var(--accent);
+}
+
+.rec-dot.tier-low { background: var(--low); }
+.rec-dot.tier-moderate { background: var(--mod); }
+.rec-dot.tier-high { background: var(--high); }
+.rec-dot.tier-very-high { background: var(--crit); }
+
+/* Report Actions */
+.report-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* History List */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  font-size: 12px;
+}
+
+.muted-text {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.prose-sm {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prose-sm ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Modal Annotator */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-content {
+  width: min(1060px, 100%);
+  max-height: 92vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.annotator-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  min-height: 460px;
+  max-height: calc(92vh - 68px);
+}
+
+.canvas-stage {
+  position: relative;
+  background: #0b1120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+}
+
+#annotatorCanvas {
+  max-width: 100%;
+  max-height: calc(92vh - 100px);
+  cursor: crosshair;
+  border-radius: 6px;
+  background: #020617;
+  touch-action: none;
+}
+
+.canvas-overlay-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.annotator-sidebar {
+  border-left: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+.guide-box h3,
+.windowing-controls h3 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.step-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.step-list li.active-step {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.step-list li.done-step {
+  color: var(--low);
+}
+
+.measurement-readout {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.measurement-big {
+  font-size: 26px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.windowing-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.annotator-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Footer */
+.app-footer {
+  max-width: 1320px;
+  margin: 10px auto 26px;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Responsive — Tablet & Mobile */
+@media (max-width: 1024px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+  .output-column {
+    position: static;
+  }
+  .annotator-body {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .annotator-sidebar {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+  .modal-content {
+    max-height: 94dvh;
+  }
+  #annotatorCanvas {
+    max-height: 52dvh;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    padding-top: env(safe-area-inset-top);
+  }
+  .header-inner {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .brand h1 {
+    font-size: 15px;
+  }
+  .subtitle {
+    font-size: 11px;
+  }
+  .privacy-badge {
+    display: none;
+  }
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .sample-select-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+  .header-select {
+    width: 100%;
+    min-height: 40px;
+    font-size: 14px;
+  }
+  .icon-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .disclaimer-inner {
+    padding: 8px 14px;
+    font-size: 11.5px;
+  }
+  .workspace {
+    padding: 12px max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    gap: 14px;
+  }
+  .card {
+    padding: 15px;
+  }
+  .card-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .unit-toggle {
+    align-self: flex-start;
+  }
+  .unit-btn {
+    min-height: 36px;
+    padding: 6px 14px;
+  }
+  .form-grid,
+  .upload-grid,
+  .derived-strip {
+    grid-template-columns: 1fr;
+  }
+  /* 16px prevents automatic zoom-on-focus in iOS Safari */
+  input[type="text"],
+  input[type="number"],
+  select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .dropzone {
+    height: 136px;
+  }
+  .btn-xs {
+    padding: 7px 10px;
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form-actions .btn,
+  .report-actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+  .report-actions {
+    flex-direction: column;
+  }
+  .metrics-trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px 6px;
+  }
+  .mini-label {
+    font-size: 9.5px;
+  }
+  .mini-value {
+    font-size: 12.5px;
+  }
+  .modal-overlay {
+    padding: 0;
+  }
+  .modal-content {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+  .modal-header {
+    padding: max(12px, env(safe-area-inset-top)) 14px 12px;
+  }
+  .canvas-stage {
+    padding: 8px;
+    min-height: 44dvh;
+  }
+  .canvas-overlay-hint {
+    font-size: 11px;
+    padding: 5px 10px;
+    max-width: 94%;
+    white-space: normal;
+    text-align: center;
+    bottom: 10px;
+  }
+  .annotator-sidebar {
+    padding: 14px 14px max(20px, env(safe-area-inset-bottom));
+  }
+  .app-footer {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Print / PDF Report */
+@media print {
+  body {
+    background: #ffffff;
+    color: #0f172a;
+  }
+  .app-header,
+  .disclaimer-bar,
+  .input-column,
+  .no-print,
+  .modal-overlay {
+    display: none !important;
+  }
+  .workspace {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+  }
+  .output-column {
+    position: static;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #cbd5e1;
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+  .print-header-only {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    color: #334155;
+  }
+  #gaugeScoreText {
+    fill: #0f172a;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Subtle Clinical Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 4v8" />
+            <path d="M14 12c0 3-2 4-5 5" />
+            <path d="M14 12c0 3 2 4 5 5" />
+            <circle cx="14" cy="4" r="1.5" fill="currentColor" stroke="none" />
+            <path d="M7 22h14" />
+            <path d="M9 17v5M19 17v5" />
+          </svg>
+        </div>
+        <div>
+          <h1>AirwaySight by Ibrahim Walash</h1>
+          <p class="subtitle">Pre-Operative Difficult Intubation Risk Assessment</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="privacy-badge" title="All images and patient data are processed entirely in your browser and never uploaded.">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10 1.5l6.5 2.7v5.3c0 4.2-2.8 7.9-6.5 9-3.7-1.1-6.5-4.8-6.5-9V4.2L10 1.5zm0 2.1L5.2 5.6v3.9c0 3.2 2 6.2 4.8 7.2 2.8-1 4.8-4 4.8-7.2V5.6L10 3.6zm2.6 4.7a.75.75 0 00-1.06-1.06L9.2 9.58 8.06 8.44A.75.75 0 107 9.5l1.67 1.67a.75.75 0 001.06 0l2.87-2.87z" clip-rule="evenodd" />
+          </svg>
+          100% Local &amp; Private
+        </span>
+
+        <button type="button" id="installAppBtn" class="btn-xs btn-primary-soft install-btn hidden" aria-label="Install app to home screen">
+          Install App
+        </button>
+
+        <div class="sample-select-wrap">
+          <label for="sampleCaseSelect" class="sr-only">Load sample clinical case</label>
+          <select id="sampleCaseSelect" class="header-select" aria-label="Load sample clinical case">
+            <option value="">Load sample case…</option>
+            <option value="low">Case A — Low Risk (Routine Adult)</option>
+            <option value="moderate">Case B — Moderate Risk (High BMI &amp; Age)</option>
+            <option value="high">Case C — High Risk (High BMI &amp; Borderline TMD)</option>
+          </select>
+        </div>
+
+        <button type="button" id="themeToggle" class="icon-btn" title="Toggle dark/light theme" aria-label="Toggle dark/light theme">
+          <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" fill="currentColor">
+            <path d="M10 2.5a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 2.5zm0 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm6.75-3.5a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5H16a.75.75 0 01.75.75zm-11 0a.75.75 0 01-.75.75H3.5a.75.75 0 010-1.5H5a.75.75 0 01.75.75zm9.02-5.27a.75.75 0 010 1.06l-1.06 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-7.42 7.42a.75.75 0 010 1.06l-1.06 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm7.42 2.12a.75.75 0 01-1.06 0l-1.06-1.06a.75.75 0 111.06-1.06l1.06 1.06a.75.75 0 010 1.06zM7.35 6.85a.75.75 0 01-1.06 0L5.23 5.79A.75.75 0 016.29 4.73l1.06 1.06a.75.75 0 010 1.06z" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Clinical Prototype Disclaimer Banner -->
+  <div class="disclaimer-bar" role="note">
+    <div class="disclaimer-inner">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 6a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+      </svg>
+      <span>
+        <strong>Research &amp; Educational Prototype — Not a Medical Device.</strong>
+        Risk scoring combines published biometric predictors with optional user-placed image landmarks. It does <em>not</em> run a clinically validated deep-learning model on raw radiographs or photos and must not replace a qualified anesthesiologist's bedside assessment.
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Column: Inputs -->
+    <section class="input-column" aria-label="Patient data and imaging inputs">
+      <form id="assessmentForm" novalidate>
+        <!-- Card 1: Demographics & Biometrics -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>1. Patient Measurements</h2>
+              <p class="card-desc">Core anthropometric and demographic airway predictors</p>
+            </div>
+            <div class="unit-toggle" role="group" aria-label="Unit system">
+              <button type="button" class="unit-btn active" data-unit="metric">Metric</button>
+              <button type="button" class="unit-btn" data-unit="imperial">Imperial</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="patientId">Case / Patient Label <span class="opt">(optional)</span></label>
+              <input type="text" id="patientId" maxlength="40" placeholder="e.g., Pre-op #104 (avoid real PHI)" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="age">Age <span class="req">*</span></label>
+              <div class="input-unit">
+                <input type="number" id="age" min="1" max="120" step="1" placeholder="45" required />
+                <span class="unit-suffix">yrs</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="gender">Gender <span class="req">*</span></label>
+              <select id="gender" required>
+                <option value="">Select…</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="other">Other / Unspecified</option>
+              </select>
+            </div>
+
+            <div class="field" id="heightMetricField">
+              <label for="heightCm">Height <span class="req">*</span></label>
+              <div class="input-unit">
+                <input type="number" id="heightCm" min="50" max="250" step="0.5" placeholder="170" required />
+                <span class="unit-suffix">cm</span>
+              </div>
+            </div>
+
+            <div class="field hidden" id="heightImperialField">
+              <label for="heightIn">Height <span class="req">*</span></label>
+              <div class="dual-input">
+                <div class="input-unit">
+                  <input type="number" id="heightFt" min="2" max="8" step="1" placeholder="5" />
+                  <span class="unit-suffix">ft</span>
+                </div>
+                <div class="input-unit">
+                  <input type="number" id="heightIn" min="0" max="11.9" step="0.5" placeholder="7" />
+                  <span class="unit-suffix">in</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" id="weightMetricField">
+              <label for="weightKg">Weight <span class="req">*</span></label>
+              <div class="input-unit">
+                <input type="number" id="weightKg" min="10" max="350" step="0.5" placeholder="72" required />
+                <span class="unit-suffix">kg</span>
+              </div>
+            </div>
+
+            <div class="field hidden" id="weightImperialField">
+              <label for="weightLb">Weight <span class="req">*</span></label>
+              <div class="input-unit">
+                <input type="number" id="weightLb" min="22" max="770" step="1" placeholder="159" />
+                <span class="unit-suffix">lb</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="tmd">
+                Thyromental Distance (TMD) <span class="req">*</span>
+                <span class="help-tip" title="Measured from thyroid notch to inferior border of the mentum (chin) with head fully extended. Normal is ≥ 6.5 cm.">?</span>
+              </label>
+              <div class="input-unit">
+                <input type="number" id="tmd" min="2" max="14" step="0.1" placeholder="6.8" required />
+                <span class="unit-suffix" id="tmdUnit">cm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto-calculated BMI Strip -->
+          <div class="derived-strip" id="bmiStrip">
+            <div class="derived-item">
+              <span class="derived-label">Calculated BMI</span>
+              <span class="derived-value" id="bmiValue">—</span>
+              <span class="derived-tag neutral" id="bmiCategory">Enter height &amp; weight</span>
+            </div>
+            <div class="derived-item">
+              <span class="derived-label">TMD Status</span>
+              <span class="derived-value" id="tmdDisplay">—</span>
+              <span class="derived-tag neutral" id="tmdStatus">Normal ≥ 6.5 cm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Patient Imaging -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>2. Patient Photo &amp; Neck X-Rays</h2>
+              <p class="card-desc">Upload locally to run image quality checks &amp; interactive anatomical angle measurements</p>
+            </div>
+          </div>
+
+          <div class="upload-grid">
+            <!-- Face & Neck Photograph -->
+            <div class="upload-slot" data-slot="photo">
+              <div class="slot-title-row">
+                <span class="slot-title">Face &amp; Neck Photo</span>
+                <span class="slot-badge" id="badge-photo">Optional</span>
+              </div>
+              <div class="dropzone" id="drop-photo" tabindex="0" role="button" aria-label="Upload patient face and neck photograph">
+                <input type="file" id="file-photo" accept="image/*" class="sr-only" />
+                <div class="drop-placeholder" id="placeholder-photo">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="9" cy="10" r="2" />
+                    <path d="M21 15l-4.5-4.5L7 19" />
+                  </svg>
+                  <span class="drop-cta">Drop image or click</span>
+                  <span class="drop-hint">Profile or front face &amp; neck (JPG/PNG/WebP)</span>
+                </div>
+                <div class="preview-wrap hidden" id="preview-wrap-photo">
+                  <img id="preview-photo" alt="Uploaded patient face and neck preview" />
+                </div>
+              </div>
+              <div class="slot-quick-row" id="quick-photo">
+                <input type="file" id="cam-photo" accept="image/*" capture="environment" class="sr-only" />
+                <button type="button" class="btn-xs btn-ghost cam-btn" data-camera="photo">
+                  <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 00-2 2v7a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-.707-.707A1 1 0 0012.293 3H7.707a1 1 0 00-.707.293l-.707.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                  Camera
+                </button>
+                <button type="button" class="btn-xs btn-ghost" data-replace="photo">Gallery / File</button>
+              </div>
+              <div class="slot-meta" id="meta-photo"></div>
+              <div class="slot-actions hidden" id="actions-photo">
+                <button type="button" class="btn-xs btn-primary-soft" data-annotate="photo">Measure Angle</button>
+                <button type="button" class="btn-xs btn-ghost" data-replace="photo">Replace</button>
+                <button type="button" class="btn-xs btn-danger-ghost" data-remove="photo">Remove</button>
+              </div>
+            </div>
+
+            <!-- AP X-ray -->
+            <div class="upload-slot" data-slot="xrayAp">
+              <div class="slot-title-row">
+                <span class="slot-title">Head &amp; Neck X-Ray (AP)</span>
+                <span class="slot-badge" id="badge-xrayAp">Optional</span>
+              </div>
+              <div class="dropzone" id="drop-xrayAp" tabindex="0" role="button" aria-label="Upload AP head and neck X-ray">
+                <input type="file" id="file-xrayAp" accept="image/*" class="sr-only" />
+                <div class="drop-placeholder" id="placeholder-xrayAp">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="3" width="16" height="18" rx="2" />
+                    <path d="M12 6v12" />
+                    <path d="M8.5 9.5h7M9 13h6M10 16.5h4" />
+                  </svg>
+                  <span class="drop-cta">Drop AP X-ray or click</span>
+                  <span class="drop-hint">Anteroposterior cervical/airway view</span>
+                </div>
+                <div class="preview-wrap hidden" id="preview-wrap-xrayAp">
+                  <img id="preview-xrayAp" alt="Uploaded AP head and neck X-ray preview" />
+                </div>
+              </div>
+              <div class="slot-quick-row" id="quick-xrayAp">
+                <input type="file" id="cam-xrayAp" accept="image/*" capture="environment" class="sr-only" />
+                <button type="button" class="btn-xs btn-ghost cam-btn" data-camera="xrayAp">
+                  <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 00-2 2v7a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-.707-.707A1 1 0 0012.293 3H7.707a1 1 0 00-.707.293l-.707.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                  Camera
+                </button>
+                <button type="button" class="btn-xs btn-ghost" data-replace="xrayAp">Gallery / File</button>
+              </div>
+              <div class="slot-meta" id="meta-xrayAp"></div>
+              <div class="slot-actions hidden" id="actions-xrayAp">
+                <button type="button" class="btn-xs btn-primary-soft" data-annotate="xrayAp">Measure Trachea</button>
+                <button type="button" class="btn-xs btn-ghost" data-replace="xrayAp">Replace</button>
+                <button type="button" class="btn-xs btn-danger-ghost" data-remove="xrayAp">Remove</button>
+              </div>
+            </div>
+
+            <!-- Lateral X-ray -->
+            <div class="upload-slot" data-slot="xrayLat">
+              <div class="slot-title-row">
+                <span class="slot-title">Head &amp; Neck X-Ray (Lateral)</span>
+                <span class="slot-badge" id="badge-xrayLat">Optional</span>
+              </div>
+              <div class="dropzone" id="drop-xrayLat" tabindex="0" role="button" aria-label="Upload Lateral head and neck X-ray">
+                <input type="file" id="file-xrayLat" accept="image/*" class="sr-only" />
+                <div class="drop-placeholder" id="placeholder-xrayLat">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="3" width="16" height="18" rx="2" />
+                    <path d="M13 7c-3 0-4 2-4 4s1 2 1 4v3" />
+                    <path d="M14 11h3M14 14h2" />
+                  </svg>
+                  <span class="drop-cta">Drop Lateral X-ray or click</span>
+                  <span class="drop-hint">Lateral head/neck extension view</span>
+                </div>
+                <div class="preview-wrap hidden" id="preview-wrap-xrayLat">
+                  <img id="preview-xrayLat" alt="Uploaded Lateral head and neck X-ray preview" />
+                </div>
+              </div>
+              <div class="slot-quick-row" id="quick-xrayLat">
+                <input type="file" id="cam-xrayLat" accept="image/*" capture="environment" class="sr-only" />
+                <button type="button" class="btn-xs btn-ghost cam-btn" data-camera="xrayLat">
+                  <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 00-2 2v7a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-.707-.707A1 1 0 0012.293 3H7.707a1 1 0 00-.707.293l-.707.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                  Camera
+                </button>
+                <button type="button" class="btn-xs btn-ghost" data-replace="xrayLat">Gallery / File</button>
+              </div>
+              <div class="slot-meta" id="meta-xrayLat"></div>
+              <div class="slot-actions hidden" id="actions-xrayLat">
+                <button type="button" class="btn-xs btn-primary-soft" data-annotate="xrayLat">Measure Angle</button>
+                <button type="button" class="btn-xs btn-ghost" data-replace="xrayLat">Replace</button>
+                <button type="button" class="btn-xs btn-danger-ghost" data-remove="xrayLat">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="imaging-note">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd" />
+            </svg>
+            <span>Tip: After uploading, click <strong>Measure Angle</strong> or <strong>Measure Trachea</strong> to place anatomical landmarks on the canvas. Measured angles are scale-invariant and automatically factored into the risk score.</span>
+          </p>
+        </div>
+
+        <!-- Card 3: Optional Bedside Findings (Collapsible) -->
+        <details class="card collapsible-card" id="bedsideDetails">
+          <summary class="collapsible-summary">
+            <div>
+              <h2>3. Optional Bedside Airway Exam <span class="opt">(refines score)</span></h2>
+              <p class="card-desc">Add standard pre-op exam findings if available (Mallampati, mouth opening, neck mobility, history)</p>
+            </div>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="collapsible-body">
+            <div class="form-grid">
+              <div class="field">
+                <label for="mallampati">Modified Mallampati Class</label>
+                <select id="mallampati">
+                  <option value="">Not provided</option>
+                  <option value="1">Class I — Full visibility of tonsils/uvula</option>
+                  <option value="2">Class II — Soft palate &amp; upper uvula</option>
+                  <option value="3">Class III — Soft palate &amp; base of uvula</option>
+                  <option value="4">Class IV — Hard palate only</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="interIncisor">Inter-Incisor Gap (Mouth Opening)</label>
+                <select id="interIncisor">
+                  <option value="">Not provided</option>
+                  <option value="normal">≥ 4.0 cm (Normal, ≥ 3 fingerbreadths)</option>
+                  <option value="borderline">3.0 – 3.9 cm (Slightly reduced)</option>
+                  <option value="limited">&lt; 3.0 cm (Severely limited)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="neckMobility">Cervical Spine / Neck Extension</label>
+                <select id="neckMobility">
+                  <option value="">Not provided</option>
+                  <option value="normal">Normal (&gt; 35° / &gt; 90° total ROM)</option>
+                  <option value="moderate">Moderately reduced</option>
+                  <option value="severe">Severely limited / fixed</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="ulbt">Upper Lip Bite Test (ULBT)</label>
+                <select id="ulbt">
+                  <option value="">Not provided</option>
+                  <option value="1">Class I — Lower incisors bite above vermilion</option>
+                  <option value="2">Class II — Lower incisors bite below vermilion</option>
+                  <option value="3">Class III — Cannot bite upper lip</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="priorDifficult">Prior Difficult Intubation</label>
+                <select id="priorDifficult">
+                  <option value="">Unknown / None documented</option>
+                  <option value="no">No — prior easy intubation</option>
+                  <option value="yes">Yes — documented difficult airway</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="osaSnoring">Known OSA / Severe Snoring</label>
+                <select id="osaSnoring">
+                  <option value="">Not provided</option>
+                  <option value="no">No</option>
+                  <option value="yes">Yes</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Primary Action Bar -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-lg" id="predictBtn">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+            </svg>
+            Predict Intubation Difficulty
+          </button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">Reset Form</button>
+        </div>
+
+        <p class="form-error hidden" id="formError" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Right Column: Prediction Output -->
+    <aside class="output-column" aria-label="Intubation difficulty prediction report">
+      <!-- Empty State -->
+      <div class="card empty-state" id="emptyState">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="24" r="18" stroke-dasharray="4 4" />
+            <path d="M24 14v10l6 4" />
+          </svg>
+        </div>
+        <h2>Ready to Assess</h2>
+        <p>Enter the patient's height, weight, thyromental distance, age, and gender — optionally attach face/neck photo and AP/lateral X-rays — then click <strong>Predict Intubation Difficulty</strong>.</p>
+        <div class="empty-quick-links">
+          <span>Or preview immediately:</span>
+          <div class="quick-btns">
+            <button type="button" class="btn-xs btn-primary-soft" data-load-sample="low">Low-Risk Case</button>
+            <button type="button" class="btn-xs btn-primary-soft" data-load-sample="moderate">Moderate-Risk Case</button>
+            <button type="button" class="btn-xs btn-primary-soft" data-load-sample="high">High-Risk Case</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Container -->
+      <div id="resultsContainer" class="results-stack hidden">
+        <!-- Main Risk Gauge Card -->
+        <div class="card result-hero" id="resultHero">
+          <div class="print-header-only">
+            <strong>AirwaySight by Ibrahim Walash — Pre-Operative Airway Assessment Report</strong>
+            <span id="printTimestamp"></span>
+          </div>
+
+          <div class="result-top-row">
+            <div>
+              <span class="eyebrow" id="resultCaseLabel">Assessment Result</span>
+              <h2 class="risk-title" id="riskTierTitle">—</h2>
+            </div>
+            <span class="tier-pill" id="riskTierPill">—</span>
+          </div>
+
+          <!-- Semicircular SVG Gauge -->
+          <div class="gauge-wrap" aria-label="Composite airway difficulty score gauge">
+            <svg viewBox="0 0 260 148" class="gauge-svg" role="img">
+              <defs>
+                <linearGradient id="gaugeTrackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="38%" stop-color="#f59e0b" />
+                  <stop offset="70%" stop-color="#f97316" />
+                  <stop offset="100%" stop-color="#dc2626" />
+                </linearGradient>
+              </defs>
+              <!-- Background arc -->
+              <path d="M 26 126 A 104 104 0 0 1 234 126" fill="none" stroke="var(--gauge-bg)" stroke-width="18" stroke-linecap="round" />
+              <!-- Active arc -->
+              <path id="gaugeArc" d="M 26 126 A 104 104 0 0 1 234 126" fill="none" stroke="url(#gaugeTrackGrad)" stroke-width="18" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" />
+              <!-- Needle -->
+              <g id="gaugeNeedle" transform="rotate(-90 130 126)">
+                <line x1="130" y1="126" x2="130" y2="38" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round" />
+                <circle cx="130" cy="126" r="7" fill="var(--text-primary)" />
+                <circle cx="130" cy="126" r="3" fill="var(--surface)" />
+              </g>
+              <text x="130" y="98" text-anchor="middle" class="gauge-score-text" id="gaugeScoreText">0</text>
+              <text x="130" y="114" text-anchor="middle" class="gauge-sub-text">OUT OF 100</text>
+              <text x="26" y="144" text-anchor="middle" class="gauge-scale-lbl">0</text>
+              <text x="130" y="14" text-anchor="middle" class="gauge-scale-lbl">50</text>
+              <text x="234" y="144" text-anchor="middle" class="gauge-scale-lbl">100</text>
+            </svg>
+          </div>
+
+          <p class="risk-summary" id="riskSummary"></p>
+
+          <div class="metrics-trio">
+            <div class="mini-metric">
+              <span class="mini-label">Est. CL III–IV Risk*</span>
+              <span class="mini-value" id="clRiskBand">—</span>
+            </div>
+            <div class="mini-metric">
+              <span class="mini-label">Data Completeness</span>
+              <span class="mini-value" id="dataCompleteness">—</span>
+            </div>
+            <div class="mini-metric">
+              <span class="mini-label">Images Attached</span>
+              <span class="mini-value" id="imagesCount">0 / 3</span>
+            </div>
+          </div>
+          <p class="micro-footnote">*Heuristic literature-informed risk band, not a calibrated ML probability.</p>
+        </div>
+
+        <!-- Factor Contribution Breakdown -->
+        <div class="card">
+          <div class="card-header compact">
+            <div>
+              <h3>Risk Factor Breakdown</h3>
+              <p class="card-desc">Individual contribution to composite difficulty score</p>
+            </div>
+          </div>
+          <div id="factorBars" class="factor-list"></div>
+        </div>
+
+        <!-- Imaging Analysis Summary -->
+        <div class="card">
+          <div class="card-header compact">
+            <div>
+              <h3>Imaging Quality &amp; Landmark Analysis</h3>
+              <p class="card-desc">Pixel-level checks &amp; measured angles from uploaded views</p>
+            </div>
+          </div>
+          <div id="imagingSummary" class="imaging-summary-list"></div>
+          <div class="ml-honesty-box">
+            <strong>Automated X-Ray / Photo AI Status:</strong> Offline prototype mode active. Pixel quality checks and your manual landmark angles are real computed values; automated deep-learning feature extraction from raw radiographs requires connecting a validated backend model.
+          </div>
+        </div>
+
+        <!-- Airway Preparation Recommendations -->
+        <div class="card">
+          <div class="card-header compact">
+            <div>
+              <h3>Suggested Airway Preparation</h3>
+              <p class="card-desc">Educational checklist aligned with ASA / DAS airway principles</p>
+            </div>
+          </div>
+          <ul id="recommendationsList" class="rec-list"></ul>
+        </div>
+
+        <!-- Report Actions -->
+        <div class="report-actions no-print">
+          <button type="button" class="btn btn-primary" id="printReportBtn">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5 2.75C5 1.784 5.784 1 6.75 1h6.5c.966 0 1.75.784 1.75 1.75v3.552c.377.046.752.097 1.126.153A2.212 2.212 0 0118 8.653v4.097A2.25 2.25 0 0115.75 15h-.241l.305 1.843A1.75 1.75 0 0114.088 19H5.912a1.75 1.75 0 01-1.726-2.157L4.49 15H4.25A2.25 2.25 0 012 12.75V8.653c0-1.082.775-2.034 1.874-2.198.374-.056.75-.107 1.126-.153V2.75zm1.5 3.397a41.533 41.533 0 017 0V2.75a.25.25 0 00-.25-.25h-6.5a.25.25 0 00-.25.25v3.397zm-.845 7.454l-.49 2.957a.25.25 0 00.247.292h8.176a.25.25 0 00.246-.292l-.49-2.957A1 1 0 0012.357 12.75H7.643a1 1 0 00-.988.851z" clip-rule="evenodd" />
+            </svg>
+            Print / Save PDF
+          </button>
+          <button type="button" class="btn btn-secondary" id="exportJsonBtn">Export JSON</button>
+          <button type="button" class="btn btn-secondary" id="saveHistoryBtn">Save to Session Log</button>
+        </div>
+
+        <!-- Local Session History -->
+        <details class="card collapsible-card no-print" id="historyDetails">
+          <summary class="collapsible-summary">
+            <div>
+              <h3>Recent Session Assessments (<span id="historyCount">0</span>)</h3>
+              <p class="card-desc">Stored locally in browser (summary metrics only, no raw images)</p>
+            </div>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="collapsible-body">
+            <div id="historyList" class="history-list">
+              <p class="muted-text">No saved assessments yet.</p>
+            </div>
+            <button type="button" class="btn-xs btn-danger-ghost hidden" id="clearHistoryBtn">Clear Session Log</button>
+          </div>
+        </details>
+
+        <!-- Methodology & ML Integration Info -->
+        <details class="card collapsible-card no-print">
+          <summary class="collapsible-summary">
+            <div>
+              <h3>Scoring Methodology &amp; ML Model Integration</h3>
+              <p class="card-desc">How the heuristic works and how to connect a trained multimodal AI backend</p>
+            </div>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="collapsible-body prose-sm">
+            <p><strong>Core Weighted Predictors (max 100 normalized scale):</strong></p>
+            <ul>
+              <li><strong>Thyromental Distance (TMD):</strong> &lt; 5.0 cm (high), 5.0–5.9 cm (moderate-high), 6.0–6.4 cm (borderline), ≥ 6.5 cm (normal).</li>
+              <li><strong>BMI (derived from height &amp; weight):</strong> ≥ 40 (severe obesity), 35–39.9, 30–34.9, 25–29.9, &lt; 25 kg/m².</li>
+              <li><strong>Age &amp; Gender:</strong> Higher risk associated with age ≥ 55 years and male sex in large airway epidemiology cohorts.</li>
+              <li><strong>Interactive Image Landmarks (when placed):</strong> Profile cervicomental angle (&gt; 110° unfavorable), Lateral X-ray atlanto-occipital/neck extension angle (reduced angle unfavorable), AP X-ray tracheal midline deviation (&gt; 5° / 10% axis offset unfavorable).</li>
+              <li><strong>Optional Bedside Exam (when provided):</strong> Modified Mallampati III–IV, inter-incisor gap &lt; 3 cm, limited neck mobility, ULBT III, prior difficult airway, and OSA.</li>
+            </ul>
+            <p><strong>Connecting a Trained Deep-Learning Backend:</strong> Use the <em>Export JSON</em> button to inspect the structured payload format (demographics, image metadata, landmark coordinates, and derived features) suitable for feeding into a FastAPI/PyTorch or Vision-Language API trained on labeled laryngoscopy datasets (e.g., Cormack-Lehane grades).</p>
+          </div>
+        </details>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Interactive Image Landmark Annotation Modal -->
+  <div class="modal-overlay hidden" id="annotatorModal" role="dialog" aria-modal="true" aria-labelledby="annotatorTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 id="annotatorTitle">Interactive Landmark Measurement</h2>
+          <p class="card-desc" id="annotatorSubtitle">Click directly on the image to place anatomical points</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeAnnotatorBtn" aria-label="Close measurement modal">✕</button>
+      </div>
+
+      <div class="annotator-body">
+        <div class="canvas-stage">
+          <canvas id="annotatorCanvas"></canvas>
+          <div class="canvas-overlay-hint" id="canvasStepHint">Click to place point 1</div>
+        </div>
+
+        <aside class="annotator-sidebar">
+          <div class="guide-box">
+            <h3>Placement Steps</h3>
+            <ol id="annotatorSteps" class="step-list"></ol>
+          </div>
+
+          <div class="measurement-readout">
+            <span class="derived-label" id="measurementLabel">Measured Value</span>
+            <div class="measurement-big" id="measurementValue">—</div>
+            <div class="derived-tag neutral" id="measurementStatus">Place all required points</div>
+          </div>
+
+          <div class="windowing-controls" id="windowingControls">
+            <h3>Image Adjustment</h3>
+            <label class="slider-row">
+              <span>Brightness</span>
+              <input type="range" id="adjBrightness" min="50" max="180" value="100" />
+            </label>
+            <label class="slider-row">
+              <span>Contrast</span>
+              <input type="range" id="adjContrast" min="60" max="240" value="100" />
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="adjInvert" />
+              <span>Invert radiograph polarity</span>
+            </label>
+            <button type="button" class="btn-xs btn-ghost" id="resetAdjBtn">Reset View Adjustments</button>
+          </div>
+
+          <div class="annotator-actions">
+            <button type="button" class="btn btn-primary" id="saveMeasurementBtn" disabled>Apply Measurement</button>
+            <div class="btn-pair">
+              <button type="button" class="btn btn-secondary btn-sm" id="undoPointBtn">Undo Point</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="clearPointsBtn">Clear Points</button>
+            </div>
+            <button type="button" class="btn-xs btn-danger-ghost" id="removeSavedMeasurementBtn">Clear Saved Value</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer no-print">
+    <span>AirwaySight by Ibrahim Walash • Client-side difficult airway research prototype • Images never leave your browser.</span>
+  </footer>
+
+  <script>
+/**
+ * AirwaySight by Ibrahim Walash — Evidence-Based Difficult Intubation Scoring Engine
+ *
+ * Pure client-side heuristic rubric grounded in published pre-operative
+ * airway assessment predictors (TMD, BMI, age, sex, optional bedside tests,
+ * and scale-invariant landmark angles measured on uploaded images).
+ *
+ * NOT a validated diagnostic model or medical device.
+ */
+(function (global) {
+  "use strict";
+
+  const SAMPLE_CASES = {
+    low: {
+      label: "Case A — Routine Adult (Sample)",
+      patientId: "DEMO-LOW-01",
+      age: 31,
+      gender: "female",
+      heightCm: 165,
+      weightKg: 61,
+      tmdCm: 7.4,
+      mallampati: "1",
+      interIncisor: "normal",
+      neckMobility: "normal",
+      ulbt: "1",
+      priorDifficult: "no",
+      osaSnoring: "no",
+      measurements: {},
+    },
+    moderate: {
+      label: "Case B — High BMI & Age (Sample)",
+      patientId: "DEMO-MOD-02",
+      age: 56,
+      gender: "male",
+      heightCm: 174,
+      weightKg: 99,
+      tmdCm: 6.6,
+      mallampati: "2",
+      interIncisor: "normal",
+      neckMobility: "normal",
+      ulbt: "",
+      priorDifficult: "no",
+      osaSnoring: "yes",
+      measurements: {},
+    },
+    high: {
+      label: "Case C — High Risk (Borderline TMD & High BMI)",
+      patientId: "DEMO-HIGH-03",
+      age: 64,
+      gender: "male",
+      heightCm: 171,
+      weightKg: 109,
+      tmdCm: 6.1,
+      mallampati: "3",
+      interIncisor: "normal",
+      neckMobility: "moderate",
+      ulbt: "1",
+      priorDifficult: "no",
+      osaSnoring: "",
+      measurements: {},
+    },
+  };
+
+  function round1(val) {
+    return Math.round(val * 10) / 10;
+  }
+
+  function computeBmi(heightCm, weightKg) {
+    if (!heightCm || !weightKg || heightCm <= 0 || weightKg <= 0) return null;
+    const hM = heightCm / 100;
+    return weightKg / (hM * hM);
+  }
+
+  function classifyBmi(bmi) {
+    if (bmi == null || !isFinite(bmi)) return { label: "Enter height & weight", level: "neutral" };
+    if (bmi < 18.5) return { label: "Underweight", level: "low" };
+    if (bmi < 25) return { label: "Normal", level: "low" };
+    if (bmi < 30) return { label: "Overweight", level: "mod" };
+    if (bmi < 35) return { label: "Obesity Class I", level: "mod" };
+    if (bmi < 40) return { label: "Obesity Class II", level: "high" };
+    return { label: "Obesity Class III", level: "crit" };
+  }
+
+  function classifyTmd(tmdCm) {
+    if (tmdCm == null || !isFinite(tmdCm)) return { label: "Normal ≥ 6.5 cm", level: "neutral" };
+    if (tmdCm >= 6.5) return { label: "Normal (≥ 6.5 cm)", level: "low" };
+    if (tmdCm >= 6.0) return { label: "Borderline (6.0–6.4 cm)", level: "mod" };
+    if (tmdCm >= 5.0) return { label: "Short (5.0–5.9 cm)", level: "high" };
+    return { label: "Very Short (< 5.0 cm)", level: "crit" };
+  }
+
+  /**
+   * Computes composite difficulty score and full factor breakdown.
+   */
+  function evaluateAirway(input) {
+    const factors = [];
+    let rawScore = 0;
+
+    // 1. Thyromental Distance (max 36)
+    const tmd = Number(input.tmdCm);
+    let tmdPts = 0, tmdLvl = "low", tmdNote = "Adequate mandibular space for blade displacement.";
+    if (tmd < 5.0) {
+      tmdPts = 36; tmdLvl = "crit";
+      tmdNote = "Very short TMD strongly predicts anterior larynx / difficult laryngoscopy.";
+    } else if (tmd < 6.0) {
+      tmdPts = 26; tmdLvl = "high";
+      tmdNote = "Short TMD (< 6.0 cm) is associated with higher Cormack-Lehane grades.";
+    } else if (tmd < 6.5) {
+      tmdPts = 14; tmdLvl = "mod";
+      tmdNote = "Borderline TMD (6.0–6.4 cm); evaluate alongside mouth opening and jaw thrust.";
+    }
+    rawScore += tmdPts;
+    factors.push({
+      id: "tmd",
+      name: "Thyromental Distance",
+      valueLabel: `${round1(tmd)} cm`,
+      points: tmdPts,
+      maxPoints: 36,
+      level: tmdLvl,
+      note: tmdNote,
+    });
+
+    // 2. BMI (max 28)
+    const bmi = computeBmi(input.heightCm, input.weightKg);
+    let bmiPts = 0, bmiLvl = "low", bmiNote = "Within normal airway adipose risk range.";
+    if (bmi >= 40) {
+      bmiPts = 28; bmiLvl = "crit";
+      bmiNote = "Severe obesity increases upper-airway soft tissue, desaturation speed, and mask-ventilation difficulty.";
+    } else if (bmi >= 35) {
+      bmiPts = 21; bmiLvl = "high";
+      bmiNote = "Class II obesity; consider ramped (HELP) positioning and robust pre-oxygenation.";
+    } else if (bmi >= 30) {
+      bmiPts = 13; bmiLvl = "mod";
+      bmiNote = "Class I obesity moderately elevates difficult airway & rapid desaturation risk.";
+    } else if (bmi >= 25) {
+      bmiPts = 6; bmiLvl = "mod";
+      bmiNote = "Mildly elevated BMI; small incremental risk factor.";
+    }
+    rawScore += bmiPts;
+    factors.push({
+      id: "bmi",
+      name: "Body Mass Index (BMI)",
+      valueLabel: `${round1(bmi)} kg/m²`,
+      points: bmiPts,
+      maxPoints: 28,
+      level: bmiLvl,
+      note: bmiNote,
+    });
+
+    // 3. Age (max 12)
+    const age = Number(input.age);
+    let agePts = 0, ageLvl = "low", ageNote = "Younger adult age; lower baseline structural stiffness.";
+    if (age >= 65) {
+      agePts = 12; ageLvl = "high";
+      ageNote = "Age ≥ 65 is associated with reduced cervical/TMJ compliance and dentition changes.";
+    } else if (age >= 55) {
+      agePts = 8; ageLvl = "mod";
+      ageNote = "Age 55–64 modestly raises difficult laryngoscopy & mask ventilation odds.";
+    } else if (age >= 45) {
+      agePts = 4; ageLvl = "mod";
+      ageNote = "Slight age-related contribution.";
+    }
+    rawScore += agePts;
+    factors.push({
+      id: "age",
+      name: "Age",
+      valueLabel: `${age} yrs`,
+      points: agePts,
+      maxPoints: 12,
+      level: ageLvl,
+      note: ageNote,
+    });
+
+    // 4. Gender (max 6)
+    let sexPts = 0, sexLvl = "low", sexLabel = "Female", sexNote = "No male-sex risk adjustment applied.";
+    if (input.gender === "male") {
+      sexPts = 6; sexLvl = "mod"; sexLabel = "Male";
+      sexNote = "Male sex shows a modest independent association with difficult intubation in large cohorts.";
+    } else if (input.gender === "other") {
+      sexPts = 2; sexLvl = "low"; sexLabel = "Other / Unspecified";
+      sexNote = "Neutral intermediate adjustment used when binary sex is unspecified.";
+    }
+    rawScore += sexPts;
+    factors.push({
+      id: "gender",
+      name: "Gender",
+      valueLabel: sexLabel,
+      points: sexPts,
+      maxPoints: 6,
+      level: sexLvl,
+      note: sexNote,
+    });
+
+    // 5. Measured Image Landmarks (when user places pins)
+    const meas = input.measurements || {};
+    let measuredCount = 0;
+
+    if (meas.photo && typeof meas.photo.value === "number") {
+      measuredCount++;
+      const ang = meas.photo.value;
+      let pts = 0, lvl = "low", note = "Favorable acute cervicomental contour (≤ 105°).";
+      if (ang > 120) {
+        pts = 10; lvl = "high";
+        note = "Obtuse cervicomental angle (> 120°) suggests increased submental tissue or retrognathia.";
+      } else if (ang > 110) {
+        pts = 6; lvl = "mod";
+        note = "Moderately obtuse cervicomental angle (111–120°).";
+      } else if (ang > 105) {
+        pts = 3; lvl = "mod";
+        note = "Borderline cervicomental angle (106–110°).";
+      }
+      rawScore += pts;
+      factors.push({
+        id: "img_photo",
+        name: "Photo: Cervicomental Angle",
+        valueLabel: `${round1(ang)}°`,
+        points: pts,
+        maxPoints: 10,
+        level: lvl,
+        note,
+      });
+    }
+
+    if (meas.xrayLat && typeof meas.xrayLat.value === "number") {
+      measuredCount++;
+      const ang = meas.xrayLat.value;
+      let pts = 0, lvl = "low", note = "Adequate palate-to-cervical extension angle (≥ 105°).";
+      if (ang < 85) {
+        pts = 14; lvl = "crit";
+        note = "Restricted craniocervical angle (< 85°) suggests limited extension or suboptimal sniffing alignment.";
+      } else if (ang < 95) {
+        pts = 9; lvl = "high";
+        note = "Reduced craniocervical angle (85–94°); review C1–C2 extension closely.";
+      } else if (ang < 105) {
+        pts = 4; lvl = "mod";
+        note = "Borderline extension angle (95–104°).";
+      }
+      rawScore += pts;
+      factors.push({
+        id: "img_lat",
+        name: "Lateral X-Ray: Extension Angle",
+        valueLabel: `${round1(ang)}°`,
+        points: pts,
+        maxPoints: 14,
+        level: lvl,
+        note,
+      });
+    }
+
+    if (meas.xrayAp && typeof meas.xrayAp.value === "number") {
+      measuredCount++;
+      const devPct = meas.xrayAp.value;
+      let pts = 0, lvl = "low", note = "Tracheal air column appears centered along cervical axis (< 4% offset).";
+      if (devPct >= 12) {
+        pts = 14; lvl = "crit";
+        note = "Marked tracheal midline deviation (≥ 12% axis offset) — evaluate for extrinsic compression/mass.";
+      } else if (devPct >= 8) {
+        pts = 8; lvl = "high";
+        note = "Moderate tracheal midline shift (8–11.9% offset); consider airway imaging review.";
+      } else if (devPct >= 4) {
+        pts = 4; lvl = "mod";
+        note = "Mild tracheal shift (4–7.9% offset); verify patient head rotation wasn't asymmetric.";
+      }
+      rawScore += pts;
+      factors.push({
+        id: "img_ap",
+        name: "AP X-Ray: Tracheal Deviation",
+        valueLabel: `${round1(devPct)}% offset`,
+        points: pts,
+        maxPoints: 14,
+        level: lvl,
+        note,
+      });
+    }
+
+    // 6. Optional Bedside Exam Modifiers
+    let bedsideCount = 0;
+
+    if (input.mallampati) {
+      bedsideCount++;
+      const map = { "1": [0, "low", "Class I"], "2": [2, "low", "Class II"], "3": [7, "high", "Class III"], "4": [13, "crit", "Class IV"] };
+      const [pts, lvl, lbl] = map[input.mallampati] || [0, "low", input.mallampati];
+      rawScore += pts;
+      factors.push({
+        id: "mallampati",
+        name: "Modified Mallampati",
+        valueLabel: lbl,
+        points: pts,
+        maxPoints: 13,
+        level: lvl,
+        note: pts >= 7 ? "Higher oropharyngeal crowding increases risk of difficult glottic view." : "Favorable oropharyngeal visualization.",
+      });
+    }
+
+    if (input.interIncisor) {
+      bedsideCount++;
+      const map = {
+        normal: [0, "low", "≥ 4.0 cm"],
+        borderline: [5, "mod", "3.0–3.9 cm"],
+        limited: [14, "crit", "< 3.0 cm"],
+      };
+      const [pts, lvl, lbl] = map[input.interIncisor];
+      rawScore += pts;
+      factors.push({
+        id: "interIncisor",
+        name: "Mouth Opening (IIG)",
+        valueLabel: lbl,
+        points: pts,
+        maxPoints: 14,
+        level: lvl,
+        note: pts >= 14 ? "Limited mouth opening may impede blade insertion — consider fiberoptic/awake approach." : pts > 0 ? "Slightly reduced inter-incisor gap." : "Normal mouth opening.",
+      });
+    }
+
+    if (input.neckMobility) {
+      bedsideCount++;
+      const map = {
+        normal: [0, "low", "Normal"],
+        moderate: [6, "mod", "Reduced"],
+        severe: [13, "crit", "Severely limited"],
+      };
+      const [pts, lvl, lbl] = map[input.neckMobility];
+      rawScore += pts;
+      factors.push({
+        id: "neckMobility",
+        name: "Cervical Neck Mobility",
+        valueLabel: lbl,
+        points: pts,
+        maxPoints: 13,
+        level: lvl,
+        note: pts >= 13 ? "Fixed/severely limited cervical spine strongly favors video laryngoscopy or awake intubation." : pts > 0 ? "Reduced extension hinders oral-pharyngeal-laryngeal axis alignment." : "Normal range of motion.",
+      });
+    }
+
+    if (input.ulbt) {
+      bedsideCount++;
+      const map = { "1": [0, "low", "Class I"], "2": [4, "mod", "Class II"], "3": [10, "high", "Class III"] };
+      const [pts, lvl, lbl] = map[input.ulbt];
+      rawScore += pts;
+      factors.push({
+        id: "ulbt",
+        name: "Upper Lip Bite Test",
+        valueLabel: lbl,
+        points: pts,
+        maxPoints: 10,
+        level: lvl,
+        note: pts >= 10 ? "Inability to protrude mandible past upper lip (Class III) is a strong difficult laryngoscopy predictor." : "Acceptable mandibular protrusion.",
+      });
+    }
+
+    if (input.priorDifficult === "yes" || input.priorDifficult === "no") {
+      bedsideCount++;
+      const isYes = input.priorDifficult === "yes";
+      const pts = isYes ? 18 : 0;
+      rawScore += pts;
+      factors.push({
+        id: "priorDifficult",
+        name: "Prior Difficult Intubation",
+        valueLabel: isYes ? "Yes (documented)" : "No",
+        points: pts,
+        maxPoints: 18,
+        level: isYes ? "crit" : "low",
+        note: isYes ? "Prior documented difficult airway is one of the strongest predictors of recurrence." : "No prior difficult intubation reported.",
+      });
+    }
+
+    if (input.osaSnoring === "yes" || input.osaSnoring === "no") {
+      bedsideCount++;
+      const isYes = input.osaSnoring === "yes";
+      const pts = isYes ? 5 : 0;
+      rawScore += pts;
+      factors.push({
+        id: "osa",
+        name: "OSA / Severe Snoring",
+        valueLabel: isYes ? "Yes" : "No",
+        points: pts,
+        maxPoints: 5,
+        level: isYes ? "mod" : "low",
+        note: isYes ? "Associated with upper-airway collapsibility and more challenging mask ventilation." : "No OSA/snoring risk noted.",
+      });
+    }
+
+    // Clamp 0-100
+    const score = Math.min(100, Math.round(rawScore));
+
+    // Determine Risk Tier & Educational Guidance
+    let tierKey, tierTitle, tierBadge, clBand, summary, recommendations;
+    if (score < 25) {
+      tierKey = "low";
+      tierTitle = "Low Predicted Difficulty";
+      tierBadge = "LOW RISK";
+      clBand = "< 5%";
+      summary = "Entered biometric predictors are largely reassuring. Anticipate routine direct laryngoscopy while maintaining standard airway backup readiness.";
+      recommendations = [
+        "Standard pre-oxygenation (3 min tidal breathing or 8 deep breaths with high-flow O₂) and optimal sniffing position.",
+        "Direct laryngoscopy (Macintosh/Miller) with appropriately sized ETT and stylet readily available.",
+        "Keep standard backup adjuncts (oral/nasal airways, bougie, supraglottic airway) accessible per routine OR safety standards.",
+        "Confirm waveform capnography and bilateral breath sounds immediately after intubation.",
+      ];
+    } else if (score < 45) {
+      tierKey = "moderate";
+      tierTitle = "Moderate Predicted Difficulty";
+      tierBadge = "MODERATE RISK";
+      clBand = "5 – 15%";
+      summary = "One or more risk factors suggest moderately increased likelihood of a suboptimal glottic view. Prepare enhanced positioning and first-line rescue devices.";
+      recommendations = [
+        "Optimize positioning early — consider ramped (ear-to-sternal-notch) alignment if BMI ≥ 30 kg/m².",
+        "Consider having a Video Laryngoscope (VL) powered on in the room or as the primary device.",
+        "Have a gum elastic bougie, appropriately sized supraglottic airway (SGA), and two-person mask ventilation plan ready.",
+        "Extend pre-oxygenation and consider apneic oxygenation (e.g., nasal cannula O₂) to prolong safe apnea time.",
+      ];
+    } else if (score < 65) {
+      tierKey = "high";
+      tierTitle = "High Predicted Difficulty";
+      tierBadge = "HIGH RISK";
+      clBand = "15 – 35%";
+      summary = "Multiple converging airway predictors indicate elevated risk for difficult laryngoscopy. Proactive difficult-airway planning and senior backup are recommended.";
+      recommendations = [
+        "Use Video Laryngoscopy as the primary intubation approach rather than delaying until after failed direct attempts.",
+        "Position the Difficult Airway Cart outside/inside the room with SGA, bougie, flexible scope, and emergency front-of-neck access kit.",
+        "Confirm availability of a second experienced airway operator before induction.",
+        "Prioritize optimal ramped positioning, thorough pre-oxygenation, and apneic oxygenation; discuss a clear Plan A → B → C → D briefing with the team.",
+      ];
+    } else {
+      tierKey = "very-high";
+      tierTitle = "Very High Predicted Difficulty";
+      tierBadge = "VERY HIGH RISK";
+      clBand = "> 35%";
+      summary = "Severe risk profile suggesting substantial difficulty with direct laryngoscopy and/or mask ventilation. Carefully evaluate whether spontaneous ventilation should be preserved.";
+      recommendations = [
+        "Strongly consider awake tracheal intubation (flexible bronchoscopy or awake video laryngoscopy) with topical airway anesthesia per ASA/DAS guidelines.",
+        "Do not proceed with standard apnea-inducing neuromuscular blockade until a safe rescue plan and experienced team are immediately present.",
+        "Stage the full Difficult Airway Cart, second-generation SGA, surgical airway equipment, and dedicated second anesthesiologist prior to starting.",
+        "Complete formal bedside exam and specialist review of original AP/lateral radiographs (tracheal caliber, cervical stability, masses) before induction.",
+      ];
+    }
+
+    // Add targeted recommendation if AP tracheal deviation flagged
+    if (meas.xrayAp && meas.xrayAp.value >= 8) {
+      recommendations.unshift(
+        "Tracheal midline deviation was marked on the AP X-ray: verify airway narrowing/compression with formal radiology or CT before choosing tube size or induction strategy."
+      );
+    }
+
+    // Completeness calculation (4 core always present + up to 3 image uploads + up to 3 landmark measurements + up to 6 bedside)
+    const imageUploads = Number(input.imageUploadCount || 0);
+    const totalOptionalSlots = 12; // 3 images + 3 measurements + 6 bedside
+    const filledOptional = imageUploads + measuredCount + bedsideCount;
+    const completenessPct = Math.round(50 + (filledOptional / totalOptionalSlots) * 50);
+
+    // Sort factors descending by points for clearest visual storytelling
+    const sortedFactors = [...factors].sort((a, b) => b.points - a.points || b.maxPoints - a.maxPoints);
+
+    return {
+      score,
+      rawScore,
+      tierKey,
+      tierTitle,
+      tierBadge,
+      clBand,
+      summary,
+      bmi: round1(bmi),
+      bmiClass: classifyBmi(bmi),
+      tmdClass: classifyTmd(tmd),
+      factors: sortedFactors,
+      recommendations,
+      completenessPct,
+      measuredCount,
+      bedsideCount,
+      imageUploads,
+    };
+  }
+
+  global.AirwayScoring = {
+    SAMPLE_CASES,
+    computeBmi,
+    classifyBmi,
+    classifyTmd,
+    evaluateAirway,
+    round1,
+  };
+})(window);
+
+</script>
+  <script>
+/**
+ * AirwaySight by Ibrahim Walash — Image Quality Analyzer & Interactive Landmark Annotator
+ *
+ * Performs genuine client-side pixel analysis (resolution, luminance, contrast)
+ * and provides an interactive HTML5 Canvas for scale-invariant anatomical
+ * angle and tracheal deviation measurements.
+ */
+(function (global) {
+  "use strict";
+
+  const MODES = {
+    photo: {
+      title: "Face & Neck Profile — Cervicomental Angle",
+      subtitle: "Click 3 profile landmarks to measure the chin-to-neck angle (scale-invariant)",
+      requiredPoints: 3,
+      measurementLabel: "Cervicomental Angle",
+      steps: [
+        "Anterior Chin / Mentum tip",
+        "Submental crease / Chin-neck junction (vertex)",
+        "Anterior neck contour (thyroid / sternal axis)",
+      ],
+      pointLabels: ["1. Chin", "2. Crease", "3. Neck"],
+    },
+    xrayLat: {
+      title: "Lateral X-Ray — Craniocervical Extension Angle",
+      subtitle: "Click 3 skeletal landmarks to measure palate-to-cervical alignment",
+      requiredPoints: 3,
+      measurementLabel: "Extension Angle",
+      steps: [
+        "Anterior hard palate / upper maxilla (ANS)",
+        "Posterior hard palate / C1 region (vertex)",
+        "Anterior border of C4 / C5 vertebral body",
+      ],
+      pointLabels: ["1. ANS", "2. Vertex", "3. C4/C5"],
+    },
+    xrayAp: {
+      title: "AP X-Ray — Tracheal Midline Deviation",
+      subtitle: "Click 2 cervical midline points, then center of the tracheal air column",
+      requiredPoints: 3,
+      measurementLabel: "Tracheal Axis Offset",
+      steps: [
+        "Upper spine midline (C2 / C3 spinous process)",
+        "Lower spine midline (T1 / T2 spinous process)",
+        "Tracheal air column center at widest shift",
+      ],
+      pointLabels: ["1. Upper Mid", "2. Lower Mid", "3. Trachea"],
+    },
+  };
+
+  /**
+   * Analyze image dimensions, mean luminance, and RMS contrast from an HTMLImageElement.
+   */
+  function analyzeImageQuality(imgEl) {
+    const w = imgEl.naturalWidth || imgEl.width;
+    const h = imgEl.naturalHeight || imgEl.height;
+
+    const sampleSize = 128;
+    const canvas = document.createElement("canvas");
+    const scale = Math.min(1, sampleSize / Math.max(w, h));
+    canvas.width = Math.max(16, Math.round(w * scale));
+    canvas.height = Math.max(16, Math.round(h * scale));
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
+
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    const n = canvas.width * canvas.height;
+    let sum = 0;
+    const lumas = new Float32Array(n);
+    for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+      const y = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      lumas[p] = y;
+      sum += y;
+    }
+    const mean = sum / n;
+    let sq = 0;
+    for (let p = 0; p < n; p++) {
+      const d = lumas[p] - mean;
+      sq += d * d;
+    }
+    const std = Math.sqrt(sq / n);
+
+    const issues = [];
+    if (Math.min(w, h) < 350) issues.push("Low resolution");
+    if (mean < 38) issues.push("Very dark / underexposed");
+    if (mean > 228) issues.push("Overexposed / bright");
+    if (std < 22) issues.push("Low contrast");
+
+    return {
+      width: w,
+      height: h,
+      brightness: Math.round(mean),
+      contrast: Math.round(std),
+      ok: issues.length === 0,
+      issues,
+      summaryText: `${w}×${h}px • Contrast ${Math.round(std)} • ${issues.length ? issues.join(", ") : "Quality OK"}`,
+    };
+  }
+
+  /**
+   * Computes angle ABC in degrees where B is the vertex.
+   */
+  function angleAtVertexDeg(a, b, c) {
+    const bax = a.x - b.x;
+    const bay = a.y - b.y;
+    const bcx = c.x - b.x;
+    const bcy = c.y - b.y;
+    const mag1 = Math.hypot(bax, bay);
+    const mag2 = Math.hypot(bcx, bcy);
+    if (mag1 < 1e-6 || mag2 < 1e-6) return null;
+    const cosTheta = Math.max(-1, Math.min(1, (bax * bcx + bay * bcy) / (mag1 * mag2)));
+    return (Math.acos(cosTheta) * 180) / Math.PI;
+  }
+
+  /**
+   * Computes tracheal offset % relative to cervical midline segment (p1->p2).
+   */
+  function computeDeviation(p1, p2, p3) {
+    const vx = p2.x - p1.x;
+    const vy = p2.y - p1.y;
+    const len = Math.hypot(vx, vy);
+    if (len < 1e-6) return null;
+    // Signed perpendicular distance via 2D cross product
+    const cross = vx * (p3.y - p1.y) - vy * (p3.x - p1.x);
+    const dist = Math.abs(cross) / len;
+    const pct = (dist / len) * 100;
+    // Closest point on line p1->p2 for drawing dashed offset line
+    const t = ((p3.x - p1.x) * vx + (p3.y - p1.y) * vy) / (len * len);
+    const proj = { x: p1.x + t * vx, y: p1.y + t * vy };
+    // Direction label (screen left vs right)
+    const side = cross > 0 ? "Right/Left offset" : "Offset";
+    return {
+      pct: Math.round(pct * 10) / 10,
+      proj,
+      side,
+    };
+  }
+
+  function classifyMeasurement(slot, value) {
+    if (value == null || !isFinite(value)) return { text: "Place all 3 points", level: "neutral" };
+    if (slot === "photo") {
+      if (value > 120) return { text: "Obtuse (> 120°) • Higher risk", level: "high" };
+      if (value > 110) return { text: "Mildly obtuse (111–120°)", level: "mod" };
+      if (value > 105) return { text: "Borderline (106–110°)", level: "mod" };
+      return { text: "Favorable (≤ 105°)", level: "low" };
+    }
+    if (slot === "xrayLat") {
+      if (value < 85) return { text: "Restricted (< 85°) • Higher risk", level: "crit" };
+      if (value < 95) return { text: "Reduced (85–94°)", level: "high" };
+      if (value < 105) return { text: "Borderline (95–104°)", level: "mod" };
+      return { text: "Adequate (≥ 105°)", level: "low" };
+    }
+    if (slot === "xrayAp") {
+      if (value >= 12) return { text: "Marked shift (≥ 12%)", level: "crit" };
+      if (value >= 8) return { text: "Moderate shift (8–11.9%)", level: "high" };
+      if (value >= 4) return { text: "Mild shift (4–7.9%)", level: "mod" };
+      return { text: "Centered (< 4%)", level: "low" };
+    }
+    return { text: "Measured", level: "neutral" };
+  }
+
+  /**
+   * Interactive modal controller for placing and dragging anatomical landmarks.
+   */
+  function createAnnotatorController(onSave, onClearSaved) {
+    const modal = document.getElementById("annotatorModal");
+    const canvas = document.getElementById("annotatorCanvas");
+    const ctx = canvas.getContext("2d");
+    const titleEl = document.getElementById("annotatorTitle");
+    const subtitleEl = document.getElementById("annotatorSubtitle");
+    const stepsEl = document.getElementById("annotatorSteps");
+    const hintEl = document.getElementById("canvasStepHint");
+    const measLabelEl = document.getElementById("measurementLabel");
+    const measValEl = document.getElementById("measurementValue");
+    const measStatusEl = document.getElementById("measurementStatus");
+    const saveBtn = document.getElementById("saveMeasurementBtn");
+    const undoBtn = document.getElementById("undoPointBtn");
+    const clearBtn = document.getElementById("clearPointsBtn");
+    const removeSavedBtn = document.getElementById("removeSavedMeasurementBtn");
+    const closeBtn = document.getElementById("closeAnnotatorBtn");
+    const adjBrightness = document.getElementById("adjBrightness");
+    const adjContrast = document.getElementById("adjContrast");
+    const adjInvert = document.getElementById("adjInvert");
+    const resetAdjBtn = document.getElementById("resetAdjBtn");
+
+    let activeSlot = null;
+    let activeImg = null;
+    let points = []; // normalized 0..1 coordinates
+    let draggingIdx = -1;
+
+    function getDisplayScale() {
+      const isNarrow = window.innerWidth <= 1024;
+      const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+      const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const maxW = isNarrow ? Math.min(vw - 24, 720) : Math.min(vw - 360, 720);
+      const maxH = isNarrow ? Math.min(vh * 0.50, 480) : Math.min(vh - 170, 560);
+      const imgW = activeImg.naturalWidth || 640;
+      const imgH = activeImg.naturalHeight || 480;
+      const safeW = Math.max(240, maxW);
+      const safeH = Math.max(220, maxH);
+      const ratio = Math.min(safeW / imgW, safeH / imgH, 1.8);
+      return { w: Math.round(imgW * ratio), h: Math.round(imgH * ratio) };
+    }
+
+    function open(slot, imgEl, existingPoints) {
+      activeSlot = slot;
+      activeImg = imgEl;
+      points = existingPoints ? existingPoints.map((p) => ({ x: p.x, y: p.y })) : [];
+
+      const cfg = MODES[slot];
+      titleEl.textContent = cfg.title;
+      subtitleEl.textContent = cfg.subtitle;
+      measLabelEl.textContent = cfg.measurementLabel;
+
+      // Default adjustments reset
+      adjBrightness.value = 100;
+      adjContrast.value = slot === "photo" ? 100 : 115;
+      adjInvert.checked = false;
+
+      const dims = getDisplayScale();
+      canvas.width = dims.w;
+      canvas.height = dims.h;
+
+      modal.classList.remove("hidden");
+      render();
+      updateSidebar();
+    }
+
+    function close() {
+      modal.classList.add("hidden");
+      activeSlot = null;
+      activeImg = null;
+      draggingIdx = -1;
+    }
+
+    function computeCurrentMeasurement() {
+      if (!activeSlot || points.length < 3) return null;
+      // Convert to image pixel coords so aspect ratio doesn't distort angles!
+      const iw = activeImg.naturalWidth || canvas.width;
+      const ih = activeImg.naturalHeight || canvas.height;
+      const px = points.map((p) => ({ x: p.x * iw, y: p.y * ih }));
+
+      if (activeSlot === "photo" || activeSlot === "xrayLat") {
+        const deg = angleAtVertexDeg(px[0], px[1], px[2]);
+        if (deg == null) return null;
+        return { value: Math.round(deg * 10) / 10, unit: "°", proj: null };
+      }
+      if (activeSlot === "xrayAp") {
+        const dev = computeDeviation(px[0], px[1], px[2]);
+        if (!dev) return null;
+        return {
+          value: dev.pct,
+          unit: "%",
+          proj: { x: dev.proj.x / iw, y: dev.proj.y / ih },
+        };
+      }
+      return null;
+    }
+
+    function updateSidebar() {
+      if (!activeSlot) return;
+      const cfg = MODES[activeSlot];
+      stepsEl.innerHTML = "";
+      cfg.steps.forEach((step, idx) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        if (idx < points.length) li.classList.add("done-step");
+        else if (idx === points.length) li.classList.add("active-step");
+        stepsEl.appendChild(li);
+      });
+
+      if (points.length < cfg.requiredPoints) {
+        hintEl.textContent = `Click: ${cfg.steps[points.length]}`;
+      } else {
+        hintEl.textContent = "Drag any pin to fine-tune • Click Apply Measurement";
+      }
+
+      const meas = computeCurrentMeasurement();
+      if (meas) {
+        measValEl.textContent = `${meas.value}${meas.unit}`;
+        const status = classifyMeasurement(activeSlot, meas.value);
+        measStatusEl.textContent = status.text;
+        measStatusEl.className = `derived-tag ${status.level}`;
+        saveBtn.disabled = false;
+      } else {
+        measValEl.textContent = "—";
+        measStatusEl.textContent = `Place ${cfg.requiredPoints - points.length} more point(s)`;
+        measStatusEl.className = "derived-tag neutral";
+        saveBtn.disabled = true;
+      }
+    }
+
+    function render() {
+      if (!activeImg || !activeSlot) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw image with optional windowing filter
+      ctx.save();
+      const b = adjBrightness.value;
+      const c = adjContrast.value;
+      const inv = adjInvert.checked ? 100 : 0;
+      ctx.filter = `brightness(${b}%) contrast(${c}%) invert(${inv}%)`;
+      ctx.drawImage(activeImg, 0, 0, w, h);
+      ctx.restore();
+
+      const cfg = MODES[activeSlot];
+      const screenPts = points.map((p) => ({ x: p.x * w, y: p.y * h }));
+
+      // Draw geometric lines
+      if (screenPts.length >= 2) {
+        ctx.save();
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = "round";
+
+        if (activeSlot === "xrayAp") {
+          // Spine midline
+          ctx.strokeStyle = "#22d3ee";
+          ctx.beginPath();
+          ctx.moveTo(screenPts[0].x, screenPts[0].y);
+          ctx.lineTo(screenPts[1].x, screenPts[1].y);
+          ctx.stroke();
+
+          // Offset perpendicular line
+          const meas = computeCurrentMeasurement();
+          if (meas && meas.proj && screenPts[2]) {
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = "#f97316";
+            ctx.beginPath();
+            ctx.moveTo(screenPts[2].x, screenPts[2].y);
+            ctx.lineTo(meas.proj.x * w, meas.proj.y * h);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+        } else {
+          ctx.strokeStyle = "#2dd4bf";
+          ctx.beginPath();
+          ctx.moveTo(screenPts[0].x, screenPts[0].y);
+          ctx.lineTo(screenPts[1].x, screenPts[1].y);
+          if (screenPts[2]) ctx.lineTo(screenPts[2].x, screenPts[2].y);
+          ctx.stroke();
+
+          // Draw arc at vertex
+          if (screenPts[2]) {
+            const a1 = Math.atan2(screenPts[0].y - screenPts[1].y, screenPts[0].x - screenPts[1].x);
+            const a2 = Math.atan2(screenPts[2].y - screenPts[1].y, screenPts[2].x - screenPts[1].x);
+            let diff = a2 - a1;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            ctx.strokeStyle = "rgba(251, 191, 36, 0.9)";
+            ctx.fillStyle = "rgba(251, 191, 36, 0.16)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(screenPts[1].x, screenPts[1].y);
+            ctx.arc(screenPts[1].x, screenPts[1].y, 32, a1, a1 + diff, diff < 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      // Draw pins
+      screenPts.forEach((pt, idx) => {
+        ctx.save();
+        ctx.fillStyle = idx === 2 && activeSlot === "xrayAp" ? "#f97316" : "#14b8a6";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Label chip
+        const lbl = cfg.pointLabels[idx];
+        ctx.font = "600 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        const tw = ctx.measureText(lbl).width + 10;
+        const lx = Math.min(w - tw - 4, Math.max(4, pt.x + 10));
+        const ly = Math.max(18, pt.y - 10);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.86)";
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(lx, ly - 13, tw, 18, 4) : ctx.rect(lx, ly - 13, tw, 18);
+        ctx.fill();
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillText(lbl, lx + 5, ly);
+        ctx.restore();
+      });
+
+      // Draw readout badge directly on canvas if complete
+      const meas = computeCurrentMeasurement();
+      if (meas) {
+        ctx.save();
+        const text = `${meas.value}${meas.unit}`;
+        ctx.font = "700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        const tw = ctx.measureText(text).width + 18;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(12, 12, tw, 30, 6) : ctx.rect(12, 12, tw, 30);
+        ctx.fill();
+        ctx.fillStyle = "#2dd4bf";
+        ctx.fillText(text, 21, 32);
+        ctx.restore();
+      }
+    }
+
+    function getCanvasNormPos(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+      return { x, y };
+    }
+
+    function findNearPoint(pos, isTouch) {
+      const hitRadiusPx = isTouch ? 28 : 18;
+      for (let i = 0; i < points.length; i++) {
+        const dx = (points[i].x - pos.x) * canvas.width;
+        const dy = (points[i].y - pos.y) * canvas.height;
+        if (Math.hypot(dx, dy) <= hitRadiusPx) return i;
+      }
+      return -1;
+    }
+
+    function onPointerDown(evt) {
+      if (!activeSlot) return;
+      const isTouch = evt.type === "touchstart";
+      const pos = getCanvasNormPos(evt);
+      const hit = findNearPoint(pos, isTouch);
+      if (hit >= 0) {
+        draggingIdx = hit;
+        return;
+      }
+      if (points.length < MODES[activeSlot].requiredPoints) {
+        points.push(pos);
+        render();
+        updateSidebar();
+      }
+    }
+
+    function onPointerMove(evt) {
+      if (draggingIdx < 0 || !activeSlot) return;
+      evt.preventDefault();
+      points[draggingIdx] = getCanvasNormPos(evt);
+      render();
+      updateSidebar();
+    }
+
+    function onPointerUp() {
+      draggingIdx = -1;
+    }
+
+    canvas.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("mousemove", onPointerMove);
+    window.addEventListener("mouseup", onPointerUp);
+    canvas.addEventListener("touchstart", onPointerDown, { passive: true });
+    window.addEventListener("touchmove", onPointerMove, { passive: false });
+    window.addEventListener("touchend", onPointerUp);
+
+    adjBrightness.addEventListener("input", render);
+    adjContrast.addEventListener("input", render);
+    adjInvert.addEventListener("change", render);
+    resetAdjBtn.addEventListener("click", () => {
+      adjBrightness.value = 100;
+      adjContrast.value = activeSlot === "photo" ? 100 : 115;
+      adjInvert.checked = false;
+      render();
+    });
+
+    undoBtn.addEventListener("click", () => {
+      points.pop();
+      render();
+      updateSidebar();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      points = [];
+      render();
+      updateSidebar();
+    });
+
+    saveBtn.addEventListener("click", () => {
+      const meas = computeCurrentMeasurement();
+      if (!meas || !activeSlot) return;
+      onSave(activeSlot, {
+        value: meas.value,
+        unit: meas.unit,
+        points: points.map((p) => ({ x: Math.round(p.x * 1000) / 1000, y: Math.round(p.y * 1000) / 1000 })),
+        label: MODES[activeSlot].measurementLabel,
+      });
+      close();
+    });
+
+    removeSavedBtn.addEventListener("click", () => {
+      if (activeSlot) onClearSaved(activeSlot);
+      close();
+    });
+
+    closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", (evt) => {
+      if (evt.target === modal) close();
+    });
+    document.addEventListener("keydown", (evt) => {
+      if (evt.key === "Escape" && !modal.classList.contains("hidden")) close();
+    });
+
+    return { open, close };
+  }
+
+  global.AirwayAnnotator = {
+    MODES,
+    analyzeImageQuality,
+    classifyMeasurement,
+    createAnnotatorController,
+  };
+})(window);
+
+</script>
+  <script>
+/**
+ * AirwaySight by Ibrahim Walash — Main Application Controller
+ */
+(function () {
+  "use strict";
+
+  const { SAMPLE_CASES, computeBmi, classifyBmi, classifyTmd, evaluateAirway, round1 } = window.AirwayScoring;
+  const { analyzeImageQuality, classifyMeasurement, createAnnotatorController } = window.AirwayAnnotator;
+
+  const SLOTS = ["photo", "xrayAp", "xrayLat"];
+  const SLOT_LABELS = {
+    photo: "Face & Neck Photograph",
+    xrayAp: "Head & Neck X-Ray (AP)",
+    xrayLat: "Head & Neck X-Ray (Lateral)",
+  };
+  const HISTORY_KEY = "airwaysight_session_log_v1";
+  const THEME_KEY = "airwaysight_theme_v1";
+  const GAUGE_ARC_LEN = 326.7;
+
+  // Application State
+  const state = {
+    unit: "metric", // "metric" | "imperial"
+    images: {
+      photo: null,   // { fileName, dataUrl, imgEl, quality }
+      xrayAp: null,
+      xrayLat: null,
+    },
+    measurements: {
+      photo: null,   // { value, unit, points, label }
+      xrayAp: null,
+      xrayLat: null,
+    },
+    lastResult: null,
+    lastInput: null,
+  };
+
+  // DOM References
+  const form = document.getElementById("assessmentForm");
+  const formError = document.getElementById("formError");
+  const emptyState = document.getElementById("emptyState");
+  const resultsContainer = document.getElementById("resultsContainer");
+  const sampleSelect = document.getElementById("sampleCaseSelect");
+  const themeToggle = document.getElementById("themeToggle");
+
+  const patientIdEl = document.getElementById("patientId");
+  const ageEl = document.getElementById("age");
+  const genderEl = document.getElementById("gender");
+  const heightCmEl = document.getElementById("heightCm");
+  const heightFtEl = document.getElementById("heightFt");
+  const heightInEl = document.getElementById("heightIn");
+  const weightKgEl = document.getElementById("weightKg");
+  const weightLbEl = document.getElementById("weightLb");
+  const tmdEl = document.getElementById("tmd");
+  const tmdUnitEl = document.getElementById("tmdUnit");
+
+  const mallampatiEl = document.getElementById("mallampati");
+  const interIncisorEl = document.getElementById("interIncisor");
+  const neckMobilityEl = document.getElementById("neckMobility");
+  const ulbtEl = document.getElementById("ulbt");
+  const priorDifficultEl = document.getElementById("priorDifficult");
+  const osaSnoringEl = document.getElementById("osaSnoring");
+
+  const bmiValueEl = document.getElementById("bmiValue");
+  const bmiCategoryEl = document.getElementById("bmiCategory");
+  const tmdDisplayEl = document.getElementById("tmdDisplay");
+  const tmdStatusEl = document.getElementById("tmdStatus");
+
+  // Helper: escape HTML safely
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Theme Init
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (_) {}
+  }
+
+  try {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      applyTheme(savedTheme);
+    }
+  } catch (_) {}
+
+  themeToggle.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  // Metric / Imperial Reading Helpers (always returns metric internally)
+  function getHeightCm() {
+    if (state.unit === "metric") {
+      const v = parseFloat(heightCmEl.value);
+      return isFinite(v) && v > 0 ? v : null;
+    }
+    const ft = parseFloat(heightFtEl.value) || 0;
+    const inch = parseFloat(heightInEl.value) || 0;
+    const totalIn = ft * 12 + inch;
+    return totalIn > 0 ? totalIn * 2.54 : null;
+  }
+
+  function getWeightKg() {
+    if (state.unit === "metric") {
+      const v = parseFloat(weightKgEl.value);
+      return isFinite(v) && v > 0 ? v : null;
+    }
+    const lb = parseFloat(weightLbEl.value);
+    return isFinite(lb) && lb > 0 ? lb * 0.45359237 : null;
+  }
+
+  function getTmdCm() {
+    const v = parseFloat(tmdEl.value);
+    if (!isFinite(v) || v <= 0) return null;
+    return state.unit === "metric" ? v : v * 2.54;
+  }
+
+  // Switch unit system preserving entered values
+  document.querySelectorAll(".unit-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetUnit = btn.dataset.unit;
+      if (targetUnit === state.unit) return;
+
+      // Capture metric equivalents before toggling
+      const hCm = getHeightCm();
+      const wKg = getWeightKg();
+      const tCm = getTmdCm();
+
+      state.unit = targetUnit;
+      document.querySelectorAll(".unit-btn").forEach((b) => b.classList.toggle("active", b.dataset.unit === targetUnit));
+
+      const isMetric = targetUnit === "metric";
+      document.getElementById("heightMetricField").classList.toggle("hidden", !isMetric);
+      document.getElementById("heightImperialField").classList.toggle("hidden", isMetric);
+      document.getElementById("weightMetricField").classList.toggle("hidden", !isMetric);
+      document.getElementById("weightImperialField").classList.toggle("hidden", isMetric);
+      tmdUnitEl.textContent = isMetric ? "cm" : "in";
+      tmdEl.min = isMetric ? "2" : "0.8";
+      tmdEl.max = isMetric ? "14" : "5.5";
+      tmdEl.placeholder = isMetric ? "6.8" : "2.7";
+
+      if (hCm) {
+        if (isMetric) {
+          heightCmEl.value = round1(hCm);
+        } else {
+          const totalIn = hCm / 2.54;
+          const ft = Math.floor(totalIn / 12);
+          const remIn = round1(totalIn - ft * 12);
+          heightFtEl.value = ft;
+          heightInEl.value = remIn;
+        }
+      }
+      if (wKg) {
+        if (isMetric) weightKgEl.value = round1(wKg);
+        else weightLbEl.value = Math.round(wKg / 0.45359237);
+      }
+      if (tCm) {
+        tmdEl.value = isMetric ? round1(tCm) : round1(tCm / 2.54);
+      }
+      updateDerivedStrip();
+    });
+  });
+
+  // Live Derived BMI & TMD Strip
+  function updateDerivedStrip() {
+    const hCm = getHeightCm();
+    const wKg = getWeightKg();
+    const bmi = computeBmi(hCm, wKg);
+    if (bmi) {
+      bmiValueEl.textContent = `${round1(bmi)} kg/m²`;
+      const cls = classifyBmi(bmi);
+      bmiCategoryEl.textContent = cls.label;
+      bmiCategoryEl.className = `derived-tag ${cls.level}`;
+    } else {
+      bmiValueEl.textContent = "—";
+      bmiCategoryEl.textContent = "Enter height & weight";
+      bmiCategoryEl.className = "derived-tag neutral";
+    }
+
+    const tmdCm = getTmdCm();
+    if (tmdCm) {
+      tmdDisplayEl.textContent = `${round1(tmdCm)} cm`;
+      const tCls = classifyTmd(tmdCm);
+      tmdStatusEl.textContent = tCls.label;
+      tmdStatusEl.className = `derived-tag ${tCls.level}`;
+    } else {
+      tmdDisplayEl.textContent = "—";
+      tmdStatusEl.textContent = "Normal ≥ 6.5 cm";
+      tmdStatusEl.className = "derived-tag neutral";
+    }
+  }
+
+  [heightCmEl, heightFtEl, heightInEl, weightKgEl, weightLbEl, tmdEl].forEach((el) => {
+    el.addEventListener("input", updateDerivedStrip);
+  });
+
+  // Interactive Landmark Annotator
+  const annotator = createAnnotatorController(
+    (slot, measObj) => {
+      state.measurements[slot] = measObj;
+      refreshSlotUI(slot);
+      if (state.lastResult) {
+        runPrediction(true);
+      }
+    },
+    (slot) => {
+      state.measurements[slot] = null;
+      refreshSlotUI(slot);
+      if (state.lastResult) {
+        runPrediction(true);
+      }
+    }
+  );
+
+  // Image Upload & Dropzone Wiring
+  function refreshSlotUI(slot) {
+    const item = state.images[slot];
+    const meas = state.measurements[slot];
+    const placeholder = document.getElementById(`placeholder-${slot}`);
+    const previewWrap = document.getElementById(`preview-wrap-${slot}`);
+    const previewImg = document.getElementById(`preview-${slot}`);
+    const actions = document.getElementById(`actions-${slot}`);
+    const quickRow = document.getElementById(`quick-${slot}`);
+    const badge = document.getElementById(`badge-${slot}`);
+    const meta = document.getElementById(`meta-${slot}`);
+
+    if (!item) {
+      placeholder.classList.remove("hidden");
+      previewWrap.classList.add("hidden");
+      previewImg.removeAttribute("src");
+      actions.classList.add("hidden");
+      if (quickRow) quickRow.classList.remove("hidden");
+      badge.textContent = "Optional";
+      badge.className = "slot-badge";
+      meta.innerHTML = "";
+      return;
+    }
+
+    placeholder.classList.add("hidden");
+    previewWrap.classList.remove("hidden");
+    previewImg.src = item.dataUrl;
+    actions.classList.remove("hidden");
+    if (quickRow) quickRow.classList.add("hidden");
+
+    if (meas) {
+      const mCls = classifyMeasurement(slot, meas.value);
+      badge.textContent = `${meas.value}${meas.unit}`;
+      badge.className = "slot-badge measured";
+      meta.innerHTML = `<span class="meta-angle">${escapeHtml(meas.label)}: ${meas.value}${meas.unit}</span> — ${escapeHtml(mCls.text)}`;
+    } else {
+      badge.textContent = item.quality.ok ? "Ready" : "Check image";
+      badge.className = item.quality.ok ? "slot-badge ok" : "slot-badge warn";
+      meta.textContent = item.quality.summaryText;
+    }
+  }
+
+  function handleFileSelected(slot, file) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showError("Please upload a valid image file (JPG, PNG, or WebP).");
+      return;
+    }
+    hideError();
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const dataUrl = e.target.result;
+      const img = new Image();
+      img.onload = () => {
+        const quality = analyzeImageQuality(img);
+        state.images[slot] = {
+          fileName: file.name,
+          dataUrl,
+          imgEl: img,
+          quality,
+        };
+        state.measurements[slot] = null;
+        refreshSlotUI(slot);
+        if (state.lastResult) runPrediction(true);
+      };
+      img.onerror = () => {
+        showError(`Could not decode "${file.name}". Please try a standard JPG or PNG image.`);
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  SLOTS.forEach((slot) => {
+    const drop = document.getElementById(`drop-${slot}`);
+    const fileInput = document.getElementById(`file-${slot}`);
+    const camInput = document.getElementById(`cam-${slot}`);
+
+    drop.addEventListener("click", () => {
+      if (!state.images[slot]) fileInput.click();
+      else annotator.open(slot, state.images[slot].imgEl, state.measurements[slot]?.points);
+    });
+
+    drop.addEventListener("keydown", (evt) => {
+      if (evt.key === "Enter" || evt.key === " ") {
+        evt.preventDefault();
+        drop.click();
+      }
+    });
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files && fileInput.files[0]) {
+        handleFileSelected(slot, fileInput.files[0]);
+      }
+      fileInput.value = "";
+    });
+
+    if (camInput) {
+      camInput.addEventListener("change", () => {
+        if (camInput.files && camInput.files[0]) {
+          handleFileSelected(slot, camInput.files[0]);
+        }
+        camInput.value = "";
+      });
+    }
+
+    ["dragenter", "dragover"].forEach((ev) => {
+      drop.addEventListener(ev, (e) => {
+        e.preventDefault();
+        drop.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((ev) => {
+      drop.addEventListener(ev, (e) => {
+        e.preventDefault();
+        drop.classList.remove("dragover");
+      });
+    });
+
+    drop.addEventListener("drop", (e) => {
+      const f = e.dataTransfer?.files?.[0];
+      if (f) handleFileSelected(slot, f);
+    });
+  });
+
+  // Slot Action Buttons
+  document.addEventListener("click", (evt) => {
+    const annotateSlot = evt.target.dataset?.annotate;
+    if (annotateSlot && state.images[annotateSlot]) {
+      annotator.open(annotateSlot, state.images[annotateSlot].imgEl, state.measurements[annotateSlot]?.points);
+      return;
+    }
+    const replaceSlot = evt.target.dataset?.replace;
+    if (replaceSlot) {
+      document.getElementById(`file-${replaceSlot}`).click();
+      return;
+    }
+    const camBtn = evt.target.closest?.("[data-camera]");
+    if (camBtn) {
+      const camEl = document.getElementById(`cam-${camBtn.dataset.camera}`);
+      if (camEl) camEl.click();
+      return;
+    }
+    const removeSlot = evt.target.dataset?.remove;
+    if (removeSlot) {
+      state.images[removeSlot] = null;
+      state.measurements[removeSlot] = null;
+      refreshSlotUI(removeSlot);
+      if (state.lastResult) runPrediction(true);
+      return;
+    }
+    const sampleKey = evt.target.dataset?.loadSample;
+    if (sampleKey) {
+      loadSampleCase(sampleKey);
+    }
+  });
+
+  // Error Banner Helpers
+  function showError(msg) {
+    formError.textContent = msg;
+    formError.classList.remove("hidden");
+  }
+
+  function hideError() {
+    formError.textContent = "";
+    formError.classList.add("hidden");
+  }
+
+  // Gather & Validate Inputs
+  function collectInput() {
+    const age = parseFloat(ageEl.value);
+    const gender = genderEl.value;
+    const heightCm = getHeightCm();
+    const weightKg = getWeightKg();
+    const tmdCm = getTmdCm();
+
+    if (!isFinite(age) || age < 1 || age > 120) {
+      return { error: "Please enter a valid patient age between 1 and 120 years." };
+    }
+    if (!gender) {
+      return { error: "Please select the patient's gender." };
+    }
+    if (!heightCm || heightCm < 50 || heightCm > 250) {
+      return { error: "Please enter a valid height (50–250 cm)." };
+    }
+    if (!weightKg || weightKg < 10 || weightKg > 350) {
+      return { error: "Please enter a valid weight (10–350 kg)." };
+    }
+    if (!tmdCm || tmdCm < 2 || tmdCm > 14) {
+      return { error: "Please enter a valid Thyromental Distance (2–14 cm)." };
+    }
+
+    const imageUploadCount = SLOTS.filter((s) => !!state.images[s]).length;
+
+    return {
+      data: {
+        patientId: patientIdEl.value.trim() || "Unlabeled Case",
+        age: Math.round(age),
+        gender,
+        heightCm: round1(heightCm),
+        weightKg: round1(weightKg),
+        tmdCm: round1(tmdCm),
+        mallampati: mallampatiEl.value,
+        interIncisor: interIncisorEl.value,
+        neckMobility: neckMobilityEl.value,
+        ulbt: ulbtEl.value,
+        priorDifficult: priorDifficultEl.value,
+        osaSnoring: osaSnoringEl.value,
+        measurements: state.measurements,
+        imageUploadCount,
+      },
+    };
+  }
+
+  // Render Results
+  function renderResults(input, res) {
+    emptyState.classList.add("hidden");
+    resultsContainer.classList.remove("hidden");
+
+    const hero = document.getElementById("resultHero");
+    hero.className = `card result-hero tier-${res.tierKey}`;
+
+    document.getElementById("resultCaseLabel").textContent = input.patientId;
+    document.getElementById("riskTierTitle").textContent = res.tierTitle;
+    const pill = document.getElementById("riskTierPill");
+    pill.textContent = res.tierBadge;
+    pill.className = `tier-pill tier-${res.tierKey}`;
+
+    // Animate SVG Semicircular Gauge
+    const arc = document.getElementById("gaugeArc");
+    const needle = document.getElementById("gaugeNeedle");
+    const scoreText = document.getElementById("gaugeScoreText");
+    const ratio = Math.max(0, Math.min(1, res.score / 100));
+    arc.style.strokeDashoffset = (GAUGE_ARC_LEN * (1 - ratio)).toFixed(1);
+    const angle = -90 + ratio * 180;
+    needle.setAttribute("transform", `rotate(${angle.toFixed(1)} 130 126)`);
+    scoreText.textContent = String(res.score);
+
+    document.getElementById("riskSummary").textContent = res.summary;
+    document.getElementById("clRiskBand").textContent = res.clBand;
+    document.getElementById("dataCompleteness").textContent = `${res.completenessPct}%`;
+    document.getElementById("imagesCount").textContent = `${res.imageUploads} / 3`;
+    document.getElementById("printTimestamp").textContent = new Date().toLocaleString();
+
+    // Factor Contribution Bars
+    const factorBars = document.getElementById("factorBars");
+    factorBars.innerHTML = "";
+    res.factors.forEach((f) => {
+      const pct = Math.min(100, Math.round((f.points / Math.max(1, f.maxPoints)) * 100));
+      const row = document.createElement("div");
+      row.className = "factor-row";
+      row.innerHTML = `
+        <div class="factor-head">
+          <div>
+            <span class="factor-name">${escapeHtml(f.name)}</span>
+            <span class="factor-val"> · ${escapeHtml(f.valueLabel)}</span>
+          </div>
+          <span class="factor-pts">+${f.points} / ${f.maxPoints}</span>
+        </div>
+        <div class="factor-track">
+          <div class="factor-fill ${f.level}" style="width: ${pct}%"></div>
+        </div>
+        <span class="factor-note">${escapeHtml(f.note)}</span>
+      `;
+      factorBars.appendChild(row);
+    });
+
+    // Imaging Quality & Landmark Analysis Summary
+    const imgList = document.getElementById("imagingSummary");
+    imgList.innerHTML = "";
+    SLOTS.forEach((slot) => {
+      const img = state.images[slot];
+      const meas = state.measurements[slot];
+      const row = document.createElement("div");
+      row.className = "img-row";
+
+      if (!img) {
+        row.innerHTML = `
+          <div class="img-row-left">
+            <span class="img-row-title">${SLOT_LABELS[slot]}</span>
+            <span class="img-row-detail">Not uploaded</span>
+          </div>
+          <span class="derived-tag neutral">—</span>
+        `;
+      } else if (meas) {
+        const cls = classifyMeasurement(slot, meas.value);
+        row.innerHTML = `
+          <div class="img-row-left">
+            <span class="img-row-title">${SLOT_LABELS[slot]}</span>
+            <span class="img-row-detail">${escapeHtml(meas.label)}: <strong>${meas.value}${meas.unit}</strong> • ${escapeHtml(img.quality.summaryText)}</span>
+          </div>
+          <span class="derived-tag ${cls.level}">${escapeHtml(cls.text.split("•")[0].trim())}</span>
+        `;
+      } else {
+        row.innerHTML = `
+          <div class="img-row-left">
+            <span class="img-row-title">${SLOT_LABELS[slot]}</span>
+            <span class="img-row-detail">${escapeHtml(img.quality.summaryText)} • Landmarks not placed</span>
+          </div>
+          <span class="derived-tag ${img.quality.ok ? "low" : "mod"}">${img.quality.ok ? "Quality OK" : "Review"}</span>
+        `;
+      }
+      imgList.appendChild(row);
+    });
+
+    // Airway Preparation Checklist
+    const recList = document.getElementById("recommendationsList");
+    recList.innerHTML = "";
+    res.recommendations.forEach((text) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="rec-dot tier-${res.tierKey}" aria-hidden="true"></span><span>${escapeHtml(text)}</span>`;
+      recList.appendChild(li);
+    });
+  }
+
+  function runPrediction(silent) {
+    const parsed = collectInput();
+    if (parsed.error) {
+      if (!silent) showError(parsed.error);
+      return;
+    }
+    hideError();
+    const res = evaluateAirway(parsed.data);
+    state.lastInput = parsed.data;
+    state.lastResult = res;
+    renderResults(parsed.data, res);
+
+    if (!silent && window.innerWidth <= 1024) {
+      document.getElementById("resultHero").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  form.addEventListener("submit", (evt) => {
+    evt.preventDefault();
+    runPrediction(false);
+  });
+
+  // Load Sample Clinical Case
+  function loadSampleCase(key) {
+    const c = SAMPLE_CASES[key];
+    if (!c) return;
+
+    // Ensure metric mode when loading samples
+    if (state.unit !== "metric") {
+      document.querySelector('.unit-btn[data-unit="metric"]').click();
+    }
+
+    patientIdEl.value = c.patientId;
+    ageEl.value = c.age;
+    genderEl.value = c.gender;
+    heightCmEl.value = c.heightCm;
+    weightKgEl.value = c.weightKg;
+    tmdEl.value = c.tmdCm;
+    mallampatiEl.value = c.mallampati || "";
+    interIncisorEl.value = c.interIncisor || "";
+    neckMobilityEl.value = c.neckMobility || "";
+    ulbtEl.value = c.ulbt || "";
+    priorDifficultEl.value = c.priorDifficult || "";
+    osaSnoringEl.value = c.osaSnoring || "";
+
+    if (c.mallampati || c.interIncisor || c.neckMobility || c.ulbt || c.priorDifficult || c.osaSnoring) {
+      document.getElementById("bedsideDetails").open = true;
+    }
+
+    updateDerivedStrip();
+    sampleSelect.value = "";
+    runPrediction(false);
+  }
+
+  sampleSelect.addEventListener("change", () => {
+    if (sampleSelect.value) loadSampleCase(sampleSelect.value);
+  });
+
+  // Reset Form
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    form.reset();
+    hideError();
+    SLOTS.forEach((s) => {
+      state.images[s] = null;
+      state.measurements[s] = null;
+      refreshSlotUI(s);
+    });
+    state.lastResult = null;
+    state.lastInput = null;
+    emptyState.classList.remove("hidden");
+    resultsContainer.classList.add("hidden");
+    updateDerivedStrip();
+  });
+
+  // Print / Save PDF
+  document.getElementById("printReportBtn").addEventListener("click", () => {
+    document.getElementById("printTimestamp").textContent = new Date().toLocaleString();
+    window.print();
+  });
+
+  // Export Structured JSON Payload (useful for archiving or ML backend integration)
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    if (!state.lastResult || !state.lastInput) return;
+    const payload = {
+      schemaVersion: "1.0",
+      generatedAt: new Date().toISOString(),
+      disclaimer: "AirwaySight by Ibrahim Walash heuristic prototype output — NOT a medical device or validated clinical probability.",
+      patient: {
+        label: state.lastInput.patientId,
+        age: state.lastInput.age,
+        gender: state.lastInput.gender,
+        heightCm: state.lastInput.heightCm,
+        weightKg: state.lastInput.weightKg,
+        bmi: state.lastResult.bmi,
+        thyromentalDistanceCm: state.lastInput.tmdCm,
+        optionalBedside: {
+          mallampati: state.lastInput.mallampati || null,
+          interIncisorGap: state.lastInput.interIncisor || null,
+          neckMobility: state.lastInput.neckMobility || null,
+          ulbt: state.lastInput.ulbt || null,
+          priorDifficultIntubation: state.lastInput.priorDifficult || null,
+          osaSnoring: state.lastInput.osaSnoring || null,
+        },
+      },
+      imaging: SLOTS.reduce((acc, s) => {
+        acc[s] = state.images[s]
+          ? {
+              fileName: state.images[s].fileName,
+              quality: state.images[s].quality,
+              measurement: state.measurements[s] || null,
+            }
+          : null;
+        return acc;
+      }, {}),
+      prediction: {
+        compositeScore: state.lastResult.score,
+        riskTier: state.lastResult.tierBadge,
+        estimatedCL34Band: state.lastResult.clBand,
+        factors: state.lastResult.factors,
+        recommendations: state.lastResult.recommendations,
+      },
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const safeName = state.lastInput.patientId.replace(/[^a-zA-Z0-9_-]+/g, "_");
+    a.href = url;
+    a.download = `airwaysight_${safeName || "report"}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  // Local Session History (summary metadata only — never saves raw images)
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(HISTORY_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveHistory(items) {
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 20)));
+    } catch (_) {}
+  }
+
+  function renderHistory() {
+    const items = loadHistory();
+    const list = document.getElementById("historyList");
+    const count = document.getElementById("historyCount");
+    const clearBtn = document.getElementById("clearHistoryBtn");
+
+    count.textContent = String(items.length);
+    clearBtn.classList.toggle("hidden", items.length === 0);
+
+    if (!items.length) {
+      list.innerHTML = `<p class="muted-text">No saved assessments yet.</p>`;
+      return;
+    }
+
+    list.innerHTML = "";
+    items.forEach((it) => {
+      const div = document.createElement("div");
+      div.className = "history-item";
+      div.innerHTML = `
+        <div>
+          <strong>${escapeHtml(it.label)}</strong>
+          <div class="muted-text">${escapeHtml(it.meta)}</div>
+        </div>
+        <span class="tier-pill tier-${escapeHtml(it.tierKey)}">${it.score}/100</span>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  document.getElementById("saveHistoryBtn").addEventListener("click", () => {
+    if (!state.lastResult || !state.lastInput) return;
+    const items = loadHistory();
+    items.unshift({
+      label: state.lastInput.patientId,
+      score: state.lastResult.score,
+      tierKey: state.lastResult.tierKey,
+      meta: `${new Date().toLocaleTimeString()} • BMI ${state.lastResult.bmi} • TMD ${state.lastInput.tmdCm} cm`,
+    });
+    saveHistory(items);
+    renderHistory();
+    document.getElementById("historyDetails").open = true;
+  });
+
+  document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+    saveHistory([]);
+    renderHistory();
+  });
+
+  // PWA Offline Service Worker & Install Prompt (only when hosted over HTTP/HTTPS)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  let deferredInstallPrompt = null;
+  const installAppBtn = document.getElementById("installAppBtn");
+  window.addEventListener("beforeinstallprompt", (evt) => {
+    evt.preventDefault();
+    deferredInstallPrompt = evt;
+    if (installAppBtn) installAppBtn.classList.remove("hidden");
+  });
+  if (installAppBtn) {
+    installAppBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch (_) {}
+      deferredInstallPrompt = null;
+      installAppBtn.classList.add("hidden");
+    });
+  }
+  window.addEventListener("appinstalled", () => {
+    if (installAppBtn) installAppBtn.classList.add("hidden");
+  });
+
+  // Initialize
+  updateDerivedStrip();
+  renderHistory();
+})();
+
+</script>
+</body>
+</html>
